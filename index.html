@@ -14,63 +14,161 @@
         html,
         body {
             width: 100%;
-            min-height: 100%;
-            background: #080808;
+            height: 100%;
+            background: #090b10;
         }
 
         body {
-            overflow-x: hidden;
+            overflow: hidden;
         }
 
         .homepage {
             position: relative;
             width: 100%;
-            min-height: 100dvh;
-            display: grid;
-            place-items: center;
-            padding: clamp(16px, 3vw, 44px);
+            height: 100dvh;
             overflow: hidden;
-            background: #080808;
+            isolation: isolate;
+            background: #090b10;
         }
 
         .artwork-frame {
             position: relative;
-            width: min(100%, 1600px);
-            aspect-ratio: 1365 / 768;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            background: #090b10;
         }
 
         .homepage-artwork {
-            display: block;
+            position: absolute;
+            inset: 0;
             width: 100%;
             height: 100%;
-            object-fit: contain;
+            object-fit: cover;
             object-position: center;
-            border-radius: 20px;
-            filter: contrast(1.14) saturate(1.12) brightness(1.03);
-            image-rendering: auto;
+            filter: blur(2px) saturate(0.72) brightness(0.55);
+            transform: scale(1.035);
+        }
+
+        .artwork-frame::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            z-index: 1;
+            background:
+                radial-gradient(circle at 72% 38%, rgba(255, 106, 67, 0.26), transparent 25%),
+                linear-gradient(90deg, rgba(6, 9, 15, 0.78), rgba(6, 9, 15, 0.22) 58%, rgba(6, 9, 15, 0.5));
+        }
+
+        .hero-content {
+            position: absolute;
+            top: 50%;
+            left: clamp(24px, 9vw, 150px);
+            z-index: 2;
+            width: min(470px, calc(100% - 48px));
+            padding: clamp(24px, 3vw, 42px);
+            transform: translateY(-50%);
+            border: 1px solid rgba(255, 255, 255, 0.24);
+            border-radius: 28px;
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.17), rgba(255, 255, 255, 0.045));
+            box-shadow: 0 28px 80px rgba(0, 0, 0, 0.34), inset 0 1px 0 rgba(255, 255, 255, 0.24);
+            -webkit-backdrop-filter: blur(22px);
+            backdrop-filter: blur(22px);
+        }
+
+        .eyebrow {
+            color: rgba(255, 255, 255, 0.76);
+            font: 700 clamp(0.65rem, 1vw, 0.8rem)/1.2 Arial, sans-serif;
+            letter-spacing: 0.16em;
+            text-transform: uppercase;
+        }
+
+        .hero-content h1 {
+            margin-top: 18px;
+            color: #fff;
+            font: 800 clamp(2.6rem, 5.5vw, 5.5rem)/0.9 Arial, sans-serif;
+            letter-spacing: -0.08em;
+            text-transform: uppercase;
+        }
+
+        .hero-content h1 span {
+            color: #ff7048;
+        }
+
+        .hero-description {
+            margin-top: 24px;
+            color: rgba(255, 255, 255, 0.78);
+            font: 400 clamp(0.82rem, 1.2vw, 1rem)/1.65 Arial, sans-serif;
+        }
+
+        .hero-action {
+            display: inline-flex;
+            align-items: center;
+            gap: 14px;
+            margin-top: 26px;
+            padding: 12px 16px 12px 20px;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            border-radius: 999px;
+            background: rgba(255, 103, 68, 0.82);
+            color: #fff;
+            font: 700 0.72rem/1 Arial, sans-serif;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+        }
+
+        .hero-action span {
+            display: grid;
+            width: 25px;
+            height: 25px;
+            place-items: center;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.2);
         }
 
         .bar-links {
             position: absolute;
-            top: 91%;
-            left: 36%;
-            width: 29%;
-            height: 8%;
+            right: clamp(24px, 7vw, 100px);
+            bottom: clamp(24px, 6vh, 54px);
+            z-index: 3;
+            width: min(360px, calc(100% - 48px));
+            height: 56px;
             display: flex;
-            align-items: stretch;
+            align-items: center;
             justify-content: space-between;
-            padding: 0 1%;
+            padding: 7px 10px;
+            border: 1px solid rgba(255, 255, 255, 0.22);
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.1);
+            box-shadow: 0 16px 40px rgba(0, 0, 0, 0.24), inset 0 1px 0 rgba(255, 255, 255, 0.18);
+            -webkit-backdrop-filter: blur(18px);
+            backdrop-filter: blur(18px);
         }
 
         .bar-link {
-            display: block;
-            width: 13%;
+            display: grid;
+            width: 40px;
+            height: 40px;
+            place-items: center;
             border-radius: 50%;
             outline: none;
+            color: rgba(255, 255, 255, 0.8);
+            font: 600 0.62rem/1 Arial, sans-serif;
+            transition: background 0.2s ease, color 0.2s ease;
+        }
+
+        .bar-link::after {
+            content: '•';
+            font-size: 1rem;
+        }
+
+        .bar-link:hover,
+        .bar-link:focus-visible {
+            background: rgba(255, 255, 255, 0.2);
+            color: #fff;
         }
 
         .bar-link:focus-visible {
-            box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.9), 0 0 0 6px #ff633f;
+            box-shadow: 0 0 0 2px #ff7048;
         }
 
         .role-replacement {
@@ -83,44 +181,36 @@
 
         @media (max-width: 700px) {
             .homepage {
-                min-height: 100svh;
-                padding: 10px;
+                height: 100svh;
             }
 
-            .artwork-frame {
-                width: 100%;
+            .hero-content {
+                top: 45%;
+                left: 20px;
+                width: min(390px, calc(100% - 40px));
+                padding: 22px;
             }
 
-            .homepage-artwork {
-                border-radius: 12px;
+            .hero-content h1 {
+                font-size: clamp(2.3rem, 12vw, 4rem);
             }
 
             .bar-links {
-                top: 90.5%;
-                left: 35%;
-                width: 30%;
-                height: 9%;
-            }
-
-            .bar-link {
-                width: 12%;
+                right: 20px;
+                bottom: 20px;
+                width: min(320px, calc(100% - 40px));
             }
         }
 
         @media (max-width: 420px) {
-            .homepage {
-                padding: 6px;
+            .hero-content {
+                top: 42%;
+                padding: 20px;
             }
 
-            .homepage-artwork {
-                border-radius: 8px;
-            }
-
-            .bar-links {
-                top: 89.5%;
-                left: 34%;
-                width: 32%;
-                height: 10%;
+            .hero-description {
+                margin-top: 16px;
+                font-size: 0.78rem;
             }
         }
     </style>
@@ -131,7 +221,13 @@
             <img
                 class="homepage-artwork"
                 src="sushanth-home.png"
-                alt="Sushanth Patel AI Builder portfolio introduction">
+                alt="Sushanth Patel AI Builder portrait">
+            <section class="hero-content">
+                <p class="eyebrow">AI Builder</p>
+                <h1>Build <span>better</span><br>digital products</h1>
+                <p class="hero-description">Sushanth Patel creates practical AI, web, and backend solutions with a focus on clarity and impact.</p>
+                <a class="hero-action" href="portfolio.html">View my work <span>↗</span></a>
+            </section>
             <nav class="bar-links" aria-label="Portfolio shortcuts">
                 <a class="bar-link" href="index.html" aria-label="Home"></a>
                 <a class="bar-link" href="portfolio.html#about" aria-label="About Sushanth"></a>
