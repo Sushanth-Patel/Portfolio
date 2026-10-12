@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Sushanth Patel — Web Developer, AI/ML Enthusiast, and Backend Developer.">
+    <meta name="description" content="Sushanth Patel — AI Builder and Developer.">
     <title>Sushanth Patel | AI Developer</title>
     <style>
         * {
@@ -15,202 +15,86 @@
         body {
             width: 100%;
             height: 100%;
-            background: #090b10;
-        }
-
-        body {
             overflow: hidden;
+            background: #08090b;
         }
 
         .homepage {
-            position: relative;
+            display: grid;
             width: 100%;
             height: 100dvh;
+            place-items: center;
+            padding: clamp(12px, 2.5vw, 32px);
             overflow: hidden;
-            isolation: isolate;
-            background: #090b10;
+            background:
+                radial-gradient(circle at 50% 45%, rgba(255, 106, 67, 0.09), transparent 42%),
+                #08090b;
         }
 
         .artwork-frame {
             position: relative;
-            width: 100%;
-            height: 100%;
+            width: min(100%, calc((100dvh - 2 * clamp(12px, 2.5vw, 32px)) * 1.77734375));
+            max-height: calc(100dvh - 2 * clamp(12px, 2.5vw, 32px));
+            aspect-ratio: 1365 / 768;
             overflow: hidden;
-            background: #090b10;
+            border: 1px solid rgba(255, 255, 255, 0.78);
+            border-radius: clamp(12px, 1.4vw, 22px);
+            background: #111318;
+            box-shadow:
+                0 0 0 1px rgba(255, 255, 255, 0.12),
+                0 22px 70px rgba(0, 0, 0, 0.48);
         }
 
         .homepage-artwork {
-            position: absolute;
-            inset: 0;
+            display: block;
             width: 100%;
             height: 100%;
-            object-fit: cover;
+            object-fit: contain;
             object-position: center;
-            filter: blur(2px) saturate(0.72) brightness(0.55);
-            transform: scale(1.035);
-        }
-
-        .artwork-frame::before {
-            content: '';
-            position: absolute;
-            inset: 0;
-            z-index: 1;
-            background:
-                radial-gradient(circle at 72% 38%, rgba(255, 106, 67, 0.26), transparent 25%),
-                linear-gradient(90deg, rgba(6, 9, 15, 0.78), rgba(6, 9, 15, 0.22) 58%, rgba(6, 9, 15, 0.5));
-        }
-
-        .hero-content {
-            position: absolute;
-            top: 50%;
-            left: clamp(24px, 9vw, 150px);
-            z-index: 2;
-            width: min(470px, calc(100% - 48px));
-            padding: clamp(24px, 3vw, 42px);
-            transform: translateY(-50%);
-            border: 1px solid rgba(255, 255, 255, 0.24);
-            border-radius: 28px;
-            background: linear-gradient(135deg, rgba(255, 255, 255, 0.17), rgba(255, 255, 255, 0.045));
-            box-shadow: 0 28px 80px rgba(0, 0, 0, 0.34), inset 0 1px 0 rgba(255, 255, 255, 0.24);
-            -webkit-backdrop-filter: blur(22px);
-            backdrop-filter: blur(22px);
-        }
-
-        .eyebrow {
-            color: rgba(255, 255, 255, 0.76);
-            font: 700 clamp(0.65rem, 1vw, 0.8rem)/1.2 Arial, sans-serif;
-            letter-spacing: 0.16em;
-            text-transform: uppercase;
-        }
-
-        .hero-content h1 {
-            margin-top: 18px;
-            color: #fff;
-            font: 800 clamp(2.6rem, 5.5vw, 5.5rem)/0.9 Arial, sans-serif;
-            letter-spacing: -0.08em;
-            text-transform: uppercase;
-        }
-
-        .hero-content h1 span {
-            color: #ff7048;
-        }
-
-        .hero-description {
-            margin-top: 24px;
-            color: rgba(255, 255, 255, 0.78);
-            font: 400 clamp(0.82rem, 1.2vw, 1rem)/1.65 Arial, sans-serif;
-        }
-
-        .hero-action {
-            display: inline-flex;
-            align-items: center;
-            gap: 14px;
-            margin-top: 26px;
-            padding: 12px 16px 12px 20px;
-            border: 1px solid rgba(255, 255, 255, 0.3);
-            border-radius: 999px;
-            background: rgba(255, 103, 68, 0.82);
-            color: #fff;
-            font: 700 0.72rem/1 Arial, sans-serif;
-            letter-spacing: 0.08em;
-            text-transform: uppercase;
-        }
-
-        .hero-action span {
-            display: grid;
-            width: 25px;
-            height: 25px;
-            place-items: center;
-            border-radius: 50%;
-            background: rgba(255, 255, 255, 0.2);
+            filter: contrast(1.08) saturate(1.05) brightness(1.02);
+            image-rendering: auto;
         }
 
         .bar-links {
             position: absolute;
-            right: clamp(24px, 7vw, 100px);
-            bottom: clamp(24px, 6vh, 54px);
-            z-index: 3;
-            width: min(360px, calc(100% - 48px));
-            height: 56px;
+            right: 25.9%;
+            bottom: 1.5%;
+            z-index: 2;
+            width: 28.8%;
+            height: 8.2%;
             display: flex;
-            align-items: center;
+            align-items: stretch;
             justify-content: space-between;
-            padding: 7px 10px;
-            border: 1px solid rgba(255, 255, 255, 0.22);
-            border-radius: 999px;
-            background: rgba(255, 255, 255, 0.1);
-            box-shadow: 0 16px 40px rgba(0, 0, 0, 0.24), inset 0 1px 0 rgba(255, 255, 255, 0.18);
-            -webkit-backdrop-filter: blur(18px);
-            backdrop-filter: blur(18px);
+            padding: 0 1%;
         }
 
         .bar-link {
-            display: grid;
-            width: 40px;
-            height: 40px;
-            place-items: center;
+            display: block;
+            width: 12.5%;
             border-radius: 50%;
             outline: none;
-            color: rgba(255, 255, 255, 0.8);
-            font: 600 0.62rem/1 Arial, sans-serif;
-            transition: background 0.2s ease, color 0.2s ease;
-        }
-
-        .bar-link::after {
-            content: '•';
-            font-size: 1rem;
-        }
-
-        .bar-link:hover,
-        .bar-link:focus-visible {
-            background: rgba(255, 255, 255, 0.2);
-            color: #fff;
         }
 
         .bar-link:focus-visible {
-            box-shadow: 0 0 0 2px #ff7048;
-        }
-
-        .role-replacement {
-            display: none;
-        }
-
-        .role-replacement::before {
-            display: none;
+            box-shadow: 0 0 0 2px #fff, 0 0 0 4px #ff7048;
         }
 
         @media (max-width: 700px) {
             .homepage {
                 height: 100svh;
+                padding: 8px;
             }
 
-            .hero-content {
-                top: 45%;
-                left: 20px;
-                width: min(390px, calc(100% - 40px));
-                padding: 22px;
-            }
-
-            .hero-content h1 {
-                font-size: clamp(2.3rem, 12vw, 4rem);
+            .artwork-frame {
+                width: 100%;
+                max-height: calc(100svh - 16px);
+                border-radius: 12px;
             }
 
             .bar-links {
-                right: 20px;
-                bottom: 20px;
-                width: min(320px, calc(100% - 40px));
-            }
-        }
-
-        @media (max-width: 420px) {
-            .hero-content {
-                top: 42%;
-                padding: 20px;
-            }
-
-            .hero-description {
-                margin-top: 16px;
-                font-size: 0.78rem;
+                right: 25.5%;
+                bottom: 1.2%;
+                width: 29.5%;
             }
         }
     </style>
@@ -222,12 +106,6 @@
                 class="homepage-artwork"
                 src="sushanth-home.png"
                 alt="Sushanth Patel AI Builder portrait">
-            <section class="hero-content">
-                <p class="eyebrow">AI Builder</p>
-                <h1>Build <span>better</span><br>digital products</h1>
-                <p class="hero-description">Sushanth Patel creates practical AI, web, and backend solutions with a focus on clarity and impact.</p>
-                <a class="hero-action" href="portfolio.html">View my work <span>↗</span></a>
-            </section>
             <nav class="bar-links" aria-label="Portfolio shortcuts">
                 <a class="bar-link" href="index.html" aria-label="Home"></a>
                 <a class="bar-link" href="portfolio.html#about" aria-label="About Sushanth"></a>
