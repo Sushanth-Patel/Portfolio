@@ -4,6 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="Sushanth Patel — AI Builder and Developer.">
+    <link rel="preload" as="image" href="sushanth-home.png" fetchpriority="high">
     <title>Sushanth Patel | AI Developer</title>
     <style>
         * {
@@ -22,9 +23,10 @@
         .homepage {
             display: grid;
             width: 100%;
+            height: 100vh;
             height: 100dvh;
             place-items: center;
-            padding: clamp(12px, 2.5vw, 32px);
+            padding: clamp(8px, 1.8vw, 24px);
             overflow: hidden;
             background:
                 radial-gradient(circle at 50% 45%, rgba(255, 106, 67, 0.09), transparent 42%),
@@ -33,16 +35,47 @@
 
         .artwork-frame {
             position: relative;
-            width: min(100%, calc((100dvh - 2 * clamp(12px, 2.5vw, 32px)) * 1.77734375));
-            max-height: calc(100dvh - 2 * clamp(12px, 2.5vw, 32px));
+            width: min(100%, calc((100vh - 2 * clamp(8px, 1.8vw, 24px)) * 1.77734375));
+            width: min(100%, calc((100dvh - 2 * clamp(8px, 1.8vw, 24px)) * 1.77734375));
+            max-height: calc(100vh - 2 * clamp(8px, 1.8vw, 24px));
+            max-height: calc(100dvh - 2 * clamp(8px, 1.8vw, 24px));
             aspect-ratio: 1365 / 768;
             overflow: hidden;
-            border: 1px solid rgba(255, 255, 255, 0.78);
-            border-radius: clamp(12px, 1.4vw, 22px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            border-radius: clamp(12px, 1.4vw, 20px);
             background: #111318;
             box-shadow:
-                0 0 0 1px rgba(255, 255, 255, 0.12),
-                0 22px 70px rgba(0, 0, 0, 0.48);
+                0 0 0 1px rgba(255, 255, 255, 0.1),
+                0 16px 42px rgba(0, 0, 0, 0.35);
+            isolation: isolate;
+        }
+
+        .artwork-frame::before,
+        .artwork-frame::after {
+            position: absolute;
+            inset: 0;
+            z-index: 1;
+            pointer-events: none;
+            content: "";
+            border-radius: inherit;
+        }
+
+        .artwork-frame::before {
+            border: 1px solid rgba(255, 255, 255, 0.52);
+            background: linear-gradient(
+                135deg,
+                rgba(255, 255, 255, 0.2),
+                transparent 22%,
+                transparent 72%,
+                rgba(255, 255, 255, 0.12)
+            );
+            mix-blend-mode: screen;
+        }
+
+        .artwork-frame::after {
+            inset: 2px;
+            border: 1px solid rgba(255, 255, 255, 0.14);
+            box-shadow: inset 0 0 18px rgba(255, 255, 255, 0.08);
         }
 
         .homepage-artwork {
@@ -51,7 +84,6 @@
             height: 100%;
             object-fit: contain;
             object-position: center;
-            filter: contrast(1.08) saturate(1.05) brightness(1.02);
             image-rendering: auto;
         }
 
@@ -105,7 +137,11 @@
             <img
                 class="homepage-artwork"
                 src="sushanth-home.png"
-                alt="Sushanth Patel AI Builder portrait">
+                alt="Sushanth Patel AI Builder portrait"
+                width="1365"
+                height="768"
+                decoding="async"
+                fetchpriority="high">
             <nav class="bar-links" aria-label="Portfolio shortcuts">
                 <a class="bar-link" href="index.html" aria-label="Home"></a>
                 <a class="bar-link" href="portfolio.html#about" aria-label="About Sushanth"></a>
