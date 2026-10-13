@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="Sushanth Patel — AI Builder and Developer.">
-    <link rel="preload" as="image" href="sushanth-home.png" fetchpriority="high">
+    <link rel="preload" as="image" href="Portfolio Index.png" fetchpriority="high">
     <title>Sushanth Patel | AI Developer</title>
     <style>
         * {
@@ -21,33 +21,64 @@
         }
 
         .homepage {
+            position: relative;
+            isolation: isolate;
             display: grid;
+            --page-top: max(8px, env(safe-area-inset-top));
+            --page-right: max(8px, env(safe-area-inset-right));
+            --page-bottom: max(8px, env(safe-area-inset-bottom));
+            --page-left: max(8px, env(safe-area-inset-left));
             width: 100%;
             height: 100vh;
             height: 100dvh;
             min-width: 0;
             min-height: 0;
             place-items: center;
-            padding: max(8px, env(safe-area-inset-top))
-                max(8px, env(safe-area-inset-right))
-                max(8px, env(safe-area-inset-bottom))
-                max(8px, env(safe-area-inset-left));
+            padding: var(--page-top) var(--page-right) var(--page-bottom) var(--page-left);
             overflow: hidden;
             background:
                 radial-gradient(circle at 50% 45%, rgba(255, 106, 67, 0.09), transparent 42%),
                 #08090b;
         }
 
+        .homepage::before,
+        .homepage::after {
+            position: absolute;
+            pointer-events: none;
+            content: "";
+            background-image: url("Portfolio Index.png");
+            background-position: center;
+            background-repeat: no-repeat;
+            background-size: cover;
+        }
+
+        .homepage::before {
+            inset: -18px;
+            z-index: -2;
+            opacity: 0.22;
+            filter: blur(18px) saturate(1.15);
+        }
+
+        .homepage::after {
+            inset: 10px;
+            z-index: -1;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            opacity: 0.18;
+            filter: blur(5px) saturate(1.12);
+            box-shadow:
+                0 0 28px rgba(255, 255, 255, 0.08),
+                inset 0 0 24px rgba(255, 255, 255, 0.08);
+        }
+
         .artwork-frame {
+            z-index: 0;
             position: relative;
-            width: min(100%, calc((100vh - 2 * max(8px, env(safe-area-inset-top))) * 1.77734375));
-            width: min(100%, calc((100dvh - 2 * max(8px, env(safe-area-inset-top))) * 1.77734375));
+            width: min(100%, calc((100dvh - var(--page-top) - var(--page-bottom)) * 1.785335));
             max-width: 100%;
-            max-height: calc(100vh - 2 * max(8px, env(safe-area-inset-top)));
-            max-height: calc(100dvh - 2 * max(8px, env(safe-area-inset-top)));
+            max-height: calc(100dvh - var(--page-top) - var(--page-bottom));
             min-width: 0;
             min-height: 0;
-            aspect-ratio: 1365 / 768;
+            aspect-ratio: 1680 / 941;
             overflow: hidden;
             border: 1px solid rgba(255, 255, 255, 0.3);
             border-radius: clamp(12px, 1.4vw, 20px);
@@ -72,10 +103,10 @@
             border: 1px solid rgba(255, 255, 255, 0.52);
             background: linear-gradient(
                 135deg,
-                rgba(255, 255, 255, 0.2),
-                transparent 22%,
-                transparent 72%,
-                rgba(255, 255, 255, 0.12)
+                rgba(255, 255, 255, 0.17),
+                rgba(255, 255, 255, 0.03) 28%,
+                rgba(8, 9, 11, 0.12) 72%,
+                rgba(255, 255, 255, 0.14)
             );
             mix-blend-mode: screen;
         }
@@ -93,63 +124,118 @@
             object-fit: contain;
             object-position: center;
             image-rendering: auto;
+            filter: contrast(1.08) saturate(1.02);
         }
 
-        .bar-links {
+        .homepage-actions {
             position: absolute;
-            right: 25.9%;
-            bottom: 1.5%;
+            inset: 0;
             z-index: 2;
-            width: 28.8%;
-            height: 8.2%;
-            display: flex;
-            align-items: stretch;
-            justify-content: space-between;
-            padding: 0 1%;
+            overflow: visible;
         }
 
-        .bar-link {
+        .work-link,
+        .status-dot {
+            position: relative;
             display: block;
-            width: 12.5%;
             border-radius: 50%;
             outline: none;
         }
 
-        .bar-link:focus-visible {
-            box-shadow: 0 0 0 2px #fff, 0 0 0 4px #ff7048;
+        .work-link {
+            position: absolute;
+            left: 40.6%;
+            bottom: 2.2%;
+            width: 18.8%;
+            height: 8.5%;
+            border-radius: 999px;
+        }
+
+        .status-dot {
+            position: absolute;
+            top: 4.25%;
+            width: 1.35%;
+            aspect-ratio: 1;
+            animation: dot-glow 3.6s ease-in-out infinite;
+        }
+
+        .status-dot:nth-child(2) {
+            left: 2.2%;
+            background: #2563eb;
+            color: #2563eb;
+            animation-delay: -1.2s;
+        }
+
+        .status-dot:nth-child(3) {
+            left: 4.05%;
+            background: #ef4444;
+            color: #ef4444;
+            animation-delay: -2.4s;
+        }
+
+        .status-dot:nth-child(4) {
+            left: 5.9%;
+            background: #f97316;
+            color: #f97316;
+            animation-delay: -3.1s;
+        }
+
+        @keyframes dot-glow {
+            0%,
+            100% {
+                filter: brightness(0.72);
+            }
+
+            33% {
+                filter: brightness(1.45);
+            }
+
+            66% {
+                filter: brightness(1);
+            }
+        }
+
+        .work-link:focus-visible,
+        .status-dot:focus-visible {
+            box-shadow: 0 0 0 2px #fff, 0 0 0 4px #4e86ff;
         }
 
         @media (max-width: 700px) {
             .homepage {
                 height: 100svh;
-                padding: max(8px, env(safe-area-inset-top))
-                    max(8px, env(safe-area-inset-right))
-                    max(8px, env(safe-area-inset-bottom))
-                    max(8px, env(safe-area-inset-left));
+                --page-top: max(8px, env(safe-area-inset-top));
+                --page-right: max(8px, env(safe-area-inset-right));
+                --page-bottom: max(8px, env(safe-area-inset-bottom));
+                --page-left: max(8px, env(safe-area-inset-left));
             }
 
             .artwork-frame {
-                width: 100%;
-                max-height: calc(100svh - max(16px, env(safe-area-inset-top) + env(safe-area-inset-bottom)));
                 border-radius: 12px;
             }
 
-            .bar-links {
-                right: 25.5%;
-                bottom: 1.2%;
-                width: 29.5%;
+            .work-link {
+                left: 40%;
+                bottom: 2%;
+                width: 20%;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .status-dot {
+                transition: none;
+                animation: none;
             }
         }
 
         @media (max-height: 520px) and (orientation: landscape) {
             .homepage {
-                padding: 6px max(10px, env(safe-area-inset-right))
-                    6px max(10px, env(safe-area-inset-left));
+                --page-top: 6px;
+                --page-right: max(10px, env(safe-area-inset-right));
+                --page-bottom: 6px;
+                --page-left: max(10px, env(safe-area-inset-left));
             }
 
             .artwork-frame {
-                width: min(100%, calc((100svh - 12px) * 1.77734375));
-                max-height: calc(100svh - 12px);
                 border-radius: 10px;
             }
         }
@@ -166,21 +252,18 @@
         <div class="artwork-frame">
             <img
                 class="homepage-artwork"
-                src="sushanth-home.png"
-                alt="Sushanth Patel AI Builder portrait"
-                width="1365"
-                height="768"
+                src="Portfolio Index.png"
+                alt="Sushanth Patel AI Builder portfolio homepage"
+                width="1680"
+                height="941"
                 decoding="async"
                 fetchpriority="high">
-            <nav class="bar-links" aria-label="Portfolio shortcuts">
-                <a class="bar-link" href="index.html" aria-label="Home"></a>
-                <a class="bar-link" href="portfolio.html#about" aria-label="About Sushanth"></a>
-                <a class="bar-link" href="portfolio.html#skills" aria-label="Technical skills"></a>
-                <a class="bar-link" href="portfolio.html#projects" aria-label="Projects"></a>
-                <a class="bar-link" href="portfolio.html#credentials" aria-label="Certificates"></a>
-                <a class="bar-link" href="https://github.com/Sushanth-Patel" target="_blank" rel="noopener noreferrer" aria-label="GitHub profile"></a>
-                <a class="bar-link" href="portfolio.html#contact" aria-label="Contact"></a>
-            </nav>
+            <div class="homepage-actions" aria-label="Homepage actions">
+                <a class="work-link" href="portfolio.html" aria-label="View my work"></a>
+                <a class="status-dot" href="portfolio.html" aria-label="Open portfolio"></a>
+                <a class="status-dot" href="portfolio.html" aria-label="Open portfolio"></a>
+                <a class="status-dot" href="portfolio.html" aria-label="Open portfolio"></a>
+            </div>
         </div>
     </main>
 </body>
