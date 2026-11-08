@@ -36,6 +36,8 @@
 
         html {
             scroll-behavior: smooth;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
         }
 
         body {
@@ -54,6 +56,8 @@
                 radial-gradient(ellipse at 85% 80%, rgba(22, 163, 74, 0.04) 0%, transparent 50%),
                 radial-gradient(ellipse at 50% 50%, rgba(255, 255, 255, 0.4) 0%, transparent 70%);
             padding-top: 100px;
+            transform: translateZ(0);
+            backface-visibility: hidden;
         }
 
         a {
@@ -67,16 +71,19 @@
             margin: 0 auto;
             padding: 36px 40px;
             background: var(--glass-bg);
-            backdrop-filter: blur(var(--glass-blur));
-            -webkit-backdrop-filter: blur(var(--glass-blur));
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
             border: 1px solid var(--glass-border);
             border-radius: var(--radius);
             box-shadow:
                 0 8px 32px rgba(0, 0, 0, 0.04),
                 inset 0 1px 0 rgba(255, 255, 255, 0.7);
-            transition: all var(--transition);
+            transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
             position: relative;
             overflow: hidden;
+            transform: translateZ(0);
+            will-change: transform;
+            contain: content;
         }
 
         .container::before {
@@ -127,18 +134,19 @@
             position: fixed;
             top: 20px;
             left: 50%;
-            transform: translateX(-50%);
+            transform: translateX(-50%) translateZ(0);
             width: calc(100% - 40px);
             max-width: 1150px;
             z-index: 50;
-            background: rgba(255, 255, 255, 0.55);
-            backdrop-filter: blur(24px);
-            -webkit-backdrop-filter: blur(24px);
+            background: rgba(255, 255, 255, 0.75);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
             border: 1px solid rgba(255, 255, 255, 0.6);
             border-radius: 60px;
             box-shadow: 0 8px 32px rgba(0, 0, 0, 0.06);
             padding: 0 8px;
-            transition: all 0.3s ease;
+            transition: transform 0.3s ease, background 0.3s ease;
+            will-change: transform;
         }
 
         .navbar .container-nav {
@@ -477,6 +485,9 @@
         .contact-info {
             border-color: rgba(148, 163, 153, 0.22);
             box-shadow: 0 10px 28px rgba(16, 35, 27, 0.06);
+            transform: translateZ(0);
+            will-change: transform;
+            transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
         }
 
         .skill-card:hover,
@@ -2468,7 +2479,7 @@
                         in web and AI-based projects.
                     </p>
                     <p>
-                        My approach is driven by <strong>Systems Thinking</strong> —
+                        My approach is driven by Systems Thinking -
                         bridging the gap between clean UI design and scalable production
                         deployments. Whether it's real-time chat applications, encrypted
                         exam systems, or AI-driven route optimization, I focus on
