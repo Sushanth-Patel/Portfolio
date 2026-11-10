@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -7,7 +8,9 @@
     <!-- Font Awesome -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
     <!-- Google Fonts -->
-    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700&family=Playfair+Display:wght@700&display=swap"
+        rel="stylesheet" />
     <style>
         /* ─── Reset & Base ─── */
         * {
@@ -693,6 +696,7 @@
             backdrop-filter: blur(4px);
             -webkit-backdrop-filter: blur(4px);
         }
+
         .skill-card:hover .tags span {
             border-color: var(--accent);
             color: var(--text-primary);
@@ -780,10 +784,12 @@
             border-color: rgba(22, 163, 74, 0.25);
             background: rgba(22, 163, 74, 0.06);
         }
+
         .edu-card .edu-logo.orange {
             border-color: rgba(245, 158, 11, 0.25);
             background: rgba(245, 158, 11, 0.06);
         }
+
         .edu-card .edu-logo.purple {
             border-color: rgba(139, 92, 246, 0.25);
             background: rgba(139, 92, 246, 0.06);
@@ -1445,9 +1451,11 @@
             .nav-links {
                 display: flex;
             }
+
             .menu-toggle {
                 display: none;
             }
+
             .mobile-menu {
                 display: none !important;
             }
@@ -1614,12 +1622,15 @@
             .cert-modal-overlay {
                 display: none !important;
             }
+
             .cert-modal-overlay.active {
                 display: none !important;
             }
+
             .cert-modal-overlay .modal-content {
                 display: none !important;
             }
+
             .cert-modal-overlay .modal-content img {
                 display: none !important;
             }
@@ -2014,7 +2025,7 @@
             text-align: center;
         }
 
-        .portfolio-heading + .intro {
+        .portfolio-heading+.intro {
             display: none !important;
         }
 
@@ -2364,7 +2375,7 @@
             background: transparent;
         }
 
-        .section + .section {
+        .section+.section {
             padding-top: 8px;
         }
 
@@ -2400,6 +2411,7 @@
         }
     </style>
 </head>
+
 <body>
 
     <!-- ─── Certificate Modal ─── -->
@@ -2428,7 +2440,8 @@
 
             <div class="nav-actions">
                 <button class="menu-toggle" id="menuToggle" aria-label="Toggle menu">
-                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none"
+                        stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                         <line x1="4" x2="20" y1="12" y2="12"></line>
                         <line x1="4" x2="20" y1="6" y2="6"></line>
                         <line x1="4" x2="20" y1="18" y2="18"></line>
@@ -2449,402 +2462,421 @@
     </div>
 
     <main class="portfolio-shell">
-    <header class="portfolio-heading">
-        <h1>Sushanth <span>Patel</span></h1>
-        <div class="portfolio-tags" aria-label="Professional roles">
-            <span class="portfolio-tag">Web Developer</span>
-            <span class="portfolio-tag">AI/ML Enthusiast</span>
-            <span class="portfolio-tag">Backend Developer</span>
-        </div>
-    </header>
-
-    <header class="intro">
-        <h1>Sushanth Patel</h1>
-        <p>Web Developer | AI/ML Enthusiast | Backend Developer</p>
-    </header>
-
-    <!-- ─── About ─── -->
-    <section class="section section-alt" id="about">
-        <div class="container">
-            <div class="section-header fade-in">
-                <h2><span class="underline">About Me</span></h2>
+        <header class="portfolio-heading">
+            <h1>Sushanth <span>Patel</span></h1>
+            <div class="portfolio-tags" aria-label="Professional roles">
+                <span class="portfolio-tag">Web Developer</span>
+                <span class="portfolio-tag">AI/ML Enthusiast</span>
+                <span class="portfolio-tag">Backend Developer</span>
             </div>
+        </header>
 
-            <div class="about-grid">
-                <div class="about-text fade-in">
-                    <p>
-                        I am <strong>Sushanth Patel</strong>, a Computer Science student at
-                        <strong>Malla Reddy Engineering College and Management Sciences</strong>
-                        with a strong foundation in computer science and hands-on experience
-                        in web and AI-based projects.
-                    </p>
-                    <p>
-                        My approach is driven by Systems Thinking -
-                        bridging the gap between clean UI design and scalable production
-                        deployments. Whether it's real-time chat applications, encrypted
-                        exam systems, or AI-driven route optimization, I focus on
-                        building solutions that are both functional and impactful.
-                    </p>
-                    <div class="objective">
+        <header class="intro">
+            <h1>Sushanth Patel</h1>
+            <p>Web Developer | AI/ML Enthusiast | Backend Developer</p>
+        </header>
+
+        <!-- ─── About ─── -->
+        <section class="section section-alt" id="about">
+            <div class="container">
+                <div class="section-header fade-in">
+                    <h2><span class="underline">About Me</span></h2>
+                </div>
+
+                <div class="about-grid">
+                    <div class="about-text fade-in">
                         <p>
-                            <i class="fas fa-quote-left" style="color: var(--accent); opacity: 0.5; margin-right: 8px;"></i>
-                            Everyone in this country should learn to program a computer, because it teaches you how to think.
-                            — Steve Jobs
+                            I am <strong>Sushanth Patel</strong>, a Computer Science student at
+                            <strong>Malla Reddy Engineering College and Management Sciences</strong>
+                            with a strong foundation in computer science and hands-on experience
+                            in web and AI-based projects.
                         </p>
+                        <p>
+                            My approach is driven by Systems Thinking -
+                            bridging the gap between clean UI design and scalable production
+                            deployments. I focus on
+                            building solutions that are both functional and impactful.
+                        </p>
+                        <div class="objective">
+                            <p>
+                                <i class="fas fa-quote-left"
+                                    style="color: var(--accent); opacity: 0.5; margin-right: 8px;"></i>
+                                Everyone in this country should learn to program a computer, because it teaches you how
+                                to think.
+                                — Steve Jobs
+                            </p>
+                        </div>
                     </div>
-                </div>
 
-            </div>
-        </div>
-    </section>
-
-    <!-- ─── Skills ─── -->
-    <section class="section" id="skills">
-        <div class="container">
-            <div class="section-header fade-in">
-                <h2><span class="underline">Skills</span></h2>
-            </div>
-
-            <div class="skills-grid">
-                <div class="skill-card fade-in">
-                    <div class="icon" title="Java" aria-label="Java"><i class="fab fa-java"></i></div>
-                    <h3>Java</h3>
-                </div>
-
-                <div class="skill-card fade-in">
-                    <div class="icon" title="Python" aria-label="Python"><i class="fab fa-python"></i></div>
-                    <h3>Python</h3>
-                </div>
-
-                <div class="skill-card fade-in">
-                    <div class="icon" title="JavaScript" aria-label="JavaScript"><i class="fab fa-js-square"></i></div>
-                    <h3>JavaScript</h3>
-                </div>
-
-                <div class="skill-card fade-in">
-                    <div class="icon" title="HTML5" aria-label="HTML5"><i class="fab fa-html5"></i></div>
-                    <h3>HTML5</h3>
-                </div>
-
-                <div class="skill-card fade-in">
-                    <div class="icon" title="CSS3" aria-label="CSS3"><i class="fab fa-css3-alt"></i></div>
-                    <h3>CSS3</h3>
-                </div>
-
-                <div class="skill-card fade-in">
-                    <div class="icon" title="Git" aria-label="Git"><i class="fab fa-git-alt"></i></div>
-                    <h3>Git</h3>
-                </div>
-
-                <div class="skill-card fade-in">
-                    <div class="icon" title="GitHub" aria-label="GitHub"><i class="fab fa-github"></i></div>
-                    <h3>GitHub</h3>
-                </div>
-
-                <div class="skill-card fade-in">
-                    <div class="icon" title="APIs and Backend" aria-label="APIs and Backend"><i class="fas fa-server"></i></div>
-                    <h3>APIs &amp; Backend</h3>
-                </div>
-
-                <div class="skill-card fade-in">
-                    <div class="icon" title="Figma" aria-label="Figma"><i class="fab fa-figma"></i></div>
-                    <h3>Figma</h3>
                 </div>
             </div>
-        </div>
-    </section>
+        </section>
 
-    <!-- ─── Education ─── -->
-    <section class="section section-alt" id="education">
-        <div class="container">
-            <div class="section-header fade-in">
-                <h2><span class="underline">Education</span></h2>
-                <p>My academic journey and qualifications</p>
-            </div>
-
-            <div class="education-grid">
-                <div class="edu-card fade-in">
-                    <div class="edu-logo green">
-                        <img src="mrem-logo.png" alt="MREM Logo" onerror="this.style.display='none'">
-                    </div>
-                    <div class="edu-content">
-                        <div class="edu-title">Higher Education</div>
-                        <div class="institution">
-                            Malla Reddy Engineering College and Management Sciences
-                            <span class="badge">MREM</span>
-                        </div>
-                        <div class="detail">
-                            <span><i class="fas fa-graduation-cap"></i> B.Tech - CSE</span>
-                            <span><i class="fas fa-calendar-alt"></i> 2023 – 2027</span>
-                        </div>
-                    </div>
+        <!-- ─── Skills ─── -->
+        <section class="section" id="skills">
+            <div class="container">
+                <div class="section-header fade-in">
+                    <h2><span class="underline">Skills</span></h2>
                 </div>
 
-                <div class="edu-card fade-in">
-                    <div class="edu-logo orange">
-                        <img src="tsrjc-logo.png" alt="TSRJC Logo" onerror="this.style.display='none'">
+                <div class="skills-grid">
+                    <div class="skill-card fade-in">
+                        <div class="icon" title="Java" aria-label="Java"><i class="fab fa-java"></i></div>
+                        <h3>Java</h3>
                     </div>
-                    <div class="edu-content">
-                        <div class="edu-title">Intermediate</div>
-                        <div class="institution">
-                            Telangana Residential Junior Colleges
-                            <span class="badge">TSRJC</span>
-                        </div>
-                        <div class="detail">
-                            <span><i class="fas fa-flask"></i>Class - XI &amp; XII (MPC)</span>
-                            <span><i class="fas fa-calendar-alt"></i> 2021 – 2023</span>
-                        </div>
-                    </div>
-                </div>
 
-                <div class="edu-card fade-in">
-                    <div class="edu-logo purple">
-                        <img src="zphs-logo.png" alt="ZPHS Logo" onerror="this.style.display='none'">
+                    <div class="skill-card fade-in">
+                        <div class="icon" title="Python" aria-label="Python"><i class="fab fa-python"></i></div>
+                        <h3>Python</h3>
                     </div>
-                    <div class="edu-content">
-                        <div class="edu-title">Secondary Education</div>
-                        <div class="institution">
-                            Zilla Parishad High School
-                            <span class="badge">ZPHS</span>
+
+                    <div class="skill-card fade-in">
+                        <div class="icon" title="JavaScript" aria-label="JavaScript"><i class="fab fa-js-square"></i>
                         </div>
-                        <div class="detail">
-                            <span><i class="fas fa-users"></i>Class - X</span>
-                            <span><i class="fas fa-calendar-alt"></i> 2021</span>
-                        </div>
+                        <h3>JavaScript</h3>
+                    </div>
+
+                    <div class="skill-card fade-in">
+                        <div class="icon" title="HTML5" aria-label="HTML5"><i class="fab fa-html5"></i></div>
+                        <h3>HTML5</h3>
+                    </div>
+
+                    <div class="skill-card fade-in">
+                        <div class="icon" title="CSS3" aria-label="CSS3"><i class="fab fa-css3-alt"></i></div>
+                        <h3>CSS3</h3>
+                    </div>
+
+                    <div class="skill-card fade-in">
+                        <div class="icon" title="Git" aria-label="Git"><i class="fab fa-git-alt"></i></div>
+                        <h3>Git</h3>
+                    </div>
+
+                    <div class="skill-card fade-in">
+                        <div class="icon" title="GitHub" aria-label="GitHub"><i class="fab fa-github"></i></div>
+                        <h3>GitHub</h3>
+                    </div>
+
+                    <div class="skill-card fade-in">
+                        <div class="icon" title="APIs and Backend" aria-label="APIs and Backend"><i
+                                class="fas fa-server"></i></div>
+                        <h3>APIs &amp; Backend</h3>
+                    </div>
+
+                    <div class="skill-card fade-in">
+                        <div class="icon" title="Figma" aria-label="Figma"><i class="fab fa-figma"></i></div>
+                        <h3>Figma</h3>
                     </div>
                 </div>
             </div>
-        </div>
-    </section>
+        </section>
 
-    <!-- ─── Credentials ─── -->
-    <section class="section" id="credentials">
-        <div class="container">
-            <div class="section-header fade-in">
-                <h2><span class="underline">Certificates</span></h2>
-                <p>Internships &amp; certifications that validate my skills</p>
-            </div>
+        <!-- ─── Education ─── -->
+        <section class="section section-alt" id="education">
+            <div class="container">
+                <div class="section-header fade-in">
+                    <h2><span class="underline">Education</span></h2>
+                    <p>My academic journey and qualifications</p>
+                </div>
 
-            <div class="credentials-grid">
-                <div class="cert-category">Internships</div>
-
-                <div class="cert-card fade-in">
-                    <div class="cert-logo">
-                        <img src="edunet-logo.png" alt="Edunet Foundation" onerror="this.style.display='none'">
+                <div class="education-grid">
+                    <div class="edu-card fade-in">
+                        <div class="edu-logo green">
+                            <img src="mrem-logo.png" alt="MREM Logo" onerror="this.style.display='none'">
+                        </div>
+                        <div class="edu-content">
+                            <div class="edu-title">Higher Education</div>
+                            <div class="institution">
+                                Malla Reddy Engineering College and Management Sciences
+                                <span class="badge">MREM</span>
+                            </div>
+                            <div class="detail">
+                                <span><i class="fas fa-graduation-cap"></i> B.Tech - CSE</span>
+                                <span><i class="fas fa-calendar-alt"></i> 2023 – 2027</span>
+                            </div>
+                        </div>
                     </div>
-                    <div class="cert-content">
-                        <h4>Foundations of AI</h4>
-                        <div class="issuer">Edunet Foundation (Microsoft) &amp; AICTE</div>
-                        <div class="date">Apr 2025 – May 2025 (1 month)</div>
-                        <button class="cert-link" onclick="openCertModal('Internship Certificate - Edunet.jpg')">
-                            <i class="fas fa-external-link-alt"></i> View Certificate
+
+                    <div class="edu-card fade-in">
+                        <div class="edu-logo orange">
+                            <img src="tsrjc-logo.png" alt="TSRJC Logo" onerror="this.style.display='none'">
+                        </div>
+                        <div class="edu-content">
+                            <div class="edu-title">Intermediate</div>
+                            <div class="institution">
+                                Telangana Residential Junior Colleges
+                                <span class="badge">TSRJC</span>
+                            </div>
+                            <div class="detail">
+                                <span><i class="fas fa-flask"></i>Class - XI &amp; XII (MPC)</span>
+                                <span><i class="fas fa-calendar-alt"></i> 2021 – 2023</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="edu-card fade-in">
+                        <div class="edu-logo purple">
+                            <img src="zphs-logo.png" alt="ZPHS Logo" onerror="this.style.display='none'">
+                        </div>
+                        <div class="edu-content">
+                            <div class="edu-title">Secondary Education</div>
+                            <div class="institution">
+                                Zilla Parishad High School
+                                <span class="badge">ZPHS</span>
+                            </div>
+                            <div class="detail">
+                                <span><i class="fas fa-users"></i>Class - X</span>
+                                <span><i class="fas fa-calendar-alt"></i> 2021</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ─── Credentials ─── -->
+        <section class="section" id="credentials">
+            <div class="container">
+                <div class="section-header fade-in">
+                    <h2><span class="underline">Certificates</span></h2>
+                    <p>Internships &amp; certifications that validate my skills</p>
+                </div>
+
+                <div class="credentials-grid">
+                    <div class="cert-category">Internships</div>
+
+                    <div class="cert-card fade-in">
+                        <div class="cert-logo">
+                            <img src="edunet-logo.png" alt="Edunet Foundation" onerror="this.style.display='none'">
+                        </div>
+                        <div class="cert-content">
+                            <h4>Foundations of AI</h4>
+                            <div class="issuer">Edunet Foundation (Microsoft) &amp; AICTE</div>
+                            <div class="date">Apr 2025 – May 2025 (1 month)</div>
+                            <button class="cert-link" onclick="openCertModal('Internship Certificate - Edunet.jpg')">
+                                <i class="fas fa-external-link-alt"></i> View Certificate
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="cert-card fade-in">
+                        <div class="cert-logo">
+                            <img src="vaultofcodes-logo.png" alt="VaultofCodes" onerror="this.style.display='none'">
+                        </div>
+                        <div class="cert-content">
+                            <h4>Web Development Intern</h4>
+                            <div class="issuer">VaultofCodes</div>
+                            <div class="date">May 2025 – Jun 2025 (1 month)</div>
+                            <button class="cert-link" onclick="openCertModal('Internship Certificate - VOC.jpg')">
+                                <i class="fas fa-external-link-alt"></i> View Certificate
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="cert-category">Certifications</div>
+
+                    <div class="cert-card fade-in">
+                        <div class="cert-logo">
+                            <img src="nptel-logo.png" alt="NPTEL" onerror="this.style.display='none'">
+                        </div>
+                        <div class="cert-content">
+                            <h4>Programming In Java</h4>
+                            <div class="issuer">NPTEL (IIT Kharagpur) · Elite</div>
+                            <div class="date">Jan 2025 – Apr 2025 · Score: 88%</div>
+                            <button class="cert-link" onclick="openCertModal('NPTEL - Programming In Java.jpg')">
+                                <i class="fas fa-external-link-alt"></i> View Certificate
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="cert-card fade-in">
+                        <div class="cert-logo">
+                            <img src="nptel-logo.png" alt="NPTEL" onerror="this.style.display='none'">
+                        </div>
+                        <div class="cert-content">
+                            <h4>IPR &amp; Competition Law</h4>
+                            <div class="issuer">NPTEL (IIT Kharagpur) · Elite</div>
+                            <div class="date">Aug 2025 – Oct 2025 · Score: 88%</div>
+                            <button class="cert-link"
+                                onclick="openCertModal('NPTEL - Intellectual Property Rights and Competition Law_page-0001.jpg')">
+                                <i class="fas fa-external-link-alt"></i> View Certificate
+                            </button>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- ─── Projects ─── -->
+        <section class="section section-alt" id="projects">
+            <div class="container">
+                <div class="section-header fade-in">
+                    <h2><span class="underline">Projects</span></h2>
+                    <p>Some of the things I've built</p>
+                </div>
+
+                <div class="projects-grid">
+
+                    <!-- Chat App -->
+                    <div class="project-card fade-in">
+                        <div class="thumb">
+                            <img src="Chat App.png" alt="Chat App project screenshot" loading="lazy" />
+                            <div class="fallback-icon"><i class="fas fa-comment-dots"></i></div>
+                        </div>
+                        <div class="info">
+                            <h3>Chat App</h3>
+                            <div class="subtitle">Real-time Android messaging powered by Firebase</div>
+                            <p>Lightweight real-time chat with OTP authentication, Firestore instant messaging, user
+                                discovery, and push notifications via FCM.</p>
+                            <div class="tech">
+                                <span>Firebase</span>
+                                <span>Firestore</span>
+                                <span>FCM</span>
+                                <span>Android</span>
+                            </div>
+                            <div class="project-links">
+                                <a href="https://github.com/Sushanth-Patel/Chat-Application" target="_blank"
+                                    rel="noopener noreferrer"><i class="fab fa-github"></i> GitHub</a>
+                                <a href="https://github.com/Sushanth-Patel/Chat-Application/releases/tag/v1.0.0"
+                                    target="_blank" rel="noopener noreferrer" class="app-link"><i
+                                        class="fas fa-mobile-alt"></i> App</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Encrypted Exam System -->
+                    <div class="project-card fade-in">
+                        <div class="thumb">
+                            <img src="RBAC.png" alt="Encrypted Exam System project screenshot" loading="lazy" />
+                            <div class="fallback-icon"><i class="fas fa-lock"></i></div>
+                        </div>
+                        <div class="info">
+                            <h3>Encrypted Exam System</h3>
+                            <div class="subtitle">Secure Question Paper Distribution · AES-GCM · RSA-2048</div>
+                            <p>Hybrid cryptographic system ensuring question papers remain encrypted until authorized.
+                                Features role-based access, access logging, and lightweight Flask + TinyDB architecture.
+                            </p>
+                            <div class="tech">
+                                <span>Python</span>
+                                <span>Flask</span>
+                                <span>AES-GCM</span>
+                                <span>RSA-2048</span>
+                                <span>TinyDB</span>
+                            </div>
+                            <div class="project-links">
+                                <a href="https://github.com/Sushanth-Patel/Encrypted-Online-Examination-Question-Paper-Distribution-with-Role-Based-Access-Control"
+                                    target="_blank" rel="noopener noreferrer"><i class="fab fa-github"></i> GitHub</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- SafeRoute AI -->
+                    <div class="project-card fade-in">
+                        <div class="thumb">
+                            <img src="SafeRoute-AI.png" alt="SafeRoute AI project screenshot" loading="lazy" />
+                            <div class="fallback-icon"><i class="fas fa-route"></i></div>
+                        </div>
+                        <div class="info">
+                            <h3>SafeRoute AI</h3>
+                            <div class="subtitle">AI-Powered Safety-First Navigation</div>
+                            <p>Transforms navigation from fastest to safest using crime density, infrastructure data,
+                                emergency proximity, and community reports. Real-time insights with Groq AI + NLP.</p>
+                            <div class="tech">
+                                <span>Python</span>
+                                <span>Flask</span>
+                                <span>Groq AI</span>
+                                <span>Google Maps API</span>
+                                <span>Socket.IO</span>
+                            </div>
+                            <div class="project-links">
+                                <a href="https://github.com/Sushanth-Patel/SafeRoute-AI" target="_blank"
+                                    rel="noopener noreferrer"><i class="fab fa-github"></i> GitHub</a>
+                                <a href="https://saferoute-frontend.onrender.com" target="_blank"
+                                    rel="noopener noreferrer"><i class="fas fa-external-link-alt"></i> Live</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Dopamine Lock -->
+                    <div class="project-card fade-in">
+                        <div class="thumb">
+                            <img src="DL.png" alt="Dopamine Lock project screenshot" loading="lazy" />
+                            <div class="fallback-icon"><i class="fas fa-lock"></i></div>
+                        </div>
+                        <div class="info">
+                            <h3>Dopamine Lock</h3>
+                            <div class="subtitle">Break the scroll. Reclaim your focus.</div>
+                            <p>Android app that helps break phone addiction by blocking distracting apps with quizzes,
+                                urge-surfing exercises, and journaling — all wrapped in a clean Jetpack Compose UI.</p>
+                            <div class="tech">
+                                <span>Kotlin</span>
+                                <span>MVVM</span>
+                                <span>Android</span>
+                            </div>
+                            <div class="project-links">
+                                <a href="https://github.com/Sushanth-Patel/Dopamine_Lock" target="_blank"
+                                    rel="noopener noreferrer"><i class="fab fa-github"></i> GitHub</a>
+                                <a href="https://github.com/Sushanth-Patel/Dopamine_Lock/releases" target="_blank"
+                                    rel="noopener noreferrer" class="app-link"><i class="fas fa-mobile-alt"></i> App</a>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- ─── Contact ─── -->
+        <section class="section" id="contact">
+            <div class="container">
+                <div class="section-header fade-in">
+                    <h2><span class="underline">Get In Touch</span></h2>
+                    <p>Have a project in mind? Reach out and let's make something great.</p>
+                </div>
+
+                <div class="contact-wrapper">
+                    <div class="contact-info fade-in">
+                        <h3>Contact Information</h3>
+                        <p>
+                            I'm always open to new opportunities, collaborations, or just a friendly chat.
+                            Feel free to reach out through any of the channels below.
+                        </p>
+
+                        <div class="contact-item">
+                            <i class="fas fa-envelope"></i>
+                            <span>sushanthpatel32@gmail.com</span>
+                        </div>
+                        <div class="contact-item">
+                            <i class="fas fa-map-marker-alt"></i>
+                            <span>Medchal, Hyderabad, India</span>
+                        </div>
+                    </div>
+
+                    <form class="contact-form fade-in" id="contactForm" action="https://formspree.io/f/mykrqdzv"
+                        method="POST">
+                        <input type="hidden" name="_subject" value="New Portfolio Contact Message">
+                        <input type="text" name="_gotcha" style="display:none" />
+
+                        <input type="text" name="name" placeholder="Your Name" required />
+                        <input type="email" name="email" placeholder="Your Email" required />
+                        <input type="text" name="subject" placeholder="Subject" />
+                        <textarea name="message" placeholder="Your Message" required></textarea>
+
+                        <div class="form-status" id="formStatus"></div>
+
+                        <button type="submit" id="submitBtn">
+                            <i class="fas fa-paper-plane"></i> Send Message
                         </button>
-                    </div>
+
+                        <div class="mailto-fallback">
+                            <i class="fas fa-envelope" style="margin-right: 6px; color: var(--accent);"></i>
+                            Or email me directly at <a
+                                href="mailto:sushanthpatel32@gmail.com">sushanthpatel32@gmail.com</a>
+                        </div>
+                    </form>
                 </div>
-
-                <div class="cert-card fade-in">
-                    <div class="cert-logo">
-                        <img src="vaultofcodes-logo.png" alt="VaultofCodes" onerror="this.style.display='none'">
-                    </div>
-                    <div class="cert-content">
-                        <h4>Web Development Intern</h4>
-                        <div class="issuer">VaultofCodes</div>
-                        <div class="date">May 2025 – Jun 2025 (1 month)</div>
-                        <button class="cert-link" onclick="openCertModal('Internship Certificate - VOC.jpg')">
-                            <i class="fas fa-external-link-alt"></i> View Certificate
-                        </button>
-                    </div>
-                </div>
-
-                <div class="cert-category">Certifications</div>
-
-                <div class="cert-card fade-in">
-                    <div class="cert-logo">
-                        <img src="nptel-logo.png" alt="NPTEL" onerror="this.style.display='none'">
-                    </div>
-                    <div class="cert-content">
-                        <h4>Programming In Java</h4>
-                        <div class="issuer">NPTEL (IIT Kharagpur) · Elite</div>
-                        <div class="date">Jan 2025 – Apr 2025 · Score: 88%</div>
-                        <button class="cert-link" onclick="openCertModal('NPTEL - Programming In Java.jpg')">
-                            <i class="fas fa-external-link-alt"></i> View Certificate
-                        </button>
-                    </div>
-                </div>
-
-                <div class="cert-card fade-in">
-                    <div class="cert-logo">
-                        <img src="nptel-logo.png" alt="NPTEL" onerror="this.style.display='none'">
-                    </div>
-                    <div class="cert-content">
-                        <h4>IPR &amp; Competition Law</h4>
-                        <div class="issuer">NPTEL (IIT Kharagpur) · Elite</div>
-                        <div class="date">Aug 2025 – Oct 2025 · Score: 88%</div>
-                        <button class="cert-link" onclick="openCertModal('NPTEL - Intellectual Property Rights and Competition Law_page-0001.jpg')">
-                            <i class="fas fa-external-link-alt"></i> View Certificate
-                        </button>
-                    </div>
-                </div>
-
             </div>
-        </div>
-    </section>
-
-    <!-- ─── Projects ─── -->
-    <section class="section section-alt" id="projects">
-        <div class="container">
-            <div class="section-header fade-in">
-                <h2><span class="underline">Projects</span></h2>
-                <p>Some of the things I've built</p>
-            </div>
-
-            <div class="projects-grid">
-
-                <!-- Chat App -->
-                <div class="project-card fade-in">
-                    <div class="thumb">
-                        <img src="Chat App.png" alt="Chat App project screenshot" loading="lazy" />
-                        <div class="fallback-icon"><i class="fas fa-comment-dots"></i></div>
-                    </div>
-                    <div class="info">
-                        <h3>Chat App</h3>
-                        <div class="subtitle">Real-time Android messaging powered by Firebase</div>
-                        <p>Lightweight real-time chat with OTP authentication, Firestore instant messaging, user discovery, and push notifications via FCM.</p>
-                        <div class="tech">
-                            <span>Firebase</span>
-                            <span>Firestore</span>
-                            <span>FCM</span>
-                            <span>Android</span>
-                        </div>
-                        <div class="project-links">
-                            <a href="https://github.com/Sushanth-Patel/Chat-Application" target="_blank" rel="noopener noreferrer"><i class="fab fa-github"></i> GitHub</a>
-                            <a href="https://github.com/Sushanth-Patel/Chat-Application/releases/tag/v1.0.0" target="_blank" rel="noopener noreferrer" class="app-link"><i class="fas fa-mobile-alt"></i> App</a>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Encrypted Exam System -->
-                <div class="project-card fade-in">
-                    <div class="thumb">
-                        <img src="RBAC.png" alt="Encrypted Exam System project screenshot" loading="lazy" />
-                        <div class="fallback-icon"><i class="fas fa-lock"></i></div>
-                    </div>
-                    <div class="info">
-                        <h3>Encrypted Exam System</h3>
-                        <div class="subtitle">Secure Question Paper Distribution · AES-GCM · RSA-2048</div>
-                        <p>Hybrid cryptographic system ensuring question papers remain encrypted until authorized. Features role-based access, access logging, and lightweight Flask + TinyDB architecture.</p>
-                        <div class="tech">
-                            <span>Python</span>
-                            <span>Flask</span>
-                            <span>AES-GCM</span>
-                            <span>RSA-2048</span>
-                            <span>TinyDB</span>
-                        </div>
-                        <div class="project-links">
-                            <a href="https://github.com/Sushanth-Patel/Encrypted-Online-Examination-Question-Paper-Distribution-with-Role-Based-Access-Control" target="_blank" rel="noopener noreferrer"><i class="fab fa-github"></i> GitHub</a>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- SafeRoute AI -->
-                <div class="project-card fade-in">
-                    <div class="thumb">
-                        <img src="SafeRoute-AI.png" alt="SafeRoute AI project screenshot" loading="lazy" />
-                        <div class="fallback-icon"><i class="fas fa-route"></i></div>
-                    </div>
-                    <div class="info">
-                        <h3>SafeRoute AI</h3>
-                        <div class="subtitle">AI-Powered Safety-First Navigation</div>
-                        <p>Transforms navigation from fastest to safest using crime density, infrastructure data, emergency proximity, and community reports. Real-time insights with Groq AI + NLP.</p>
-                        <div class="tech">
-                            <span>Python</span>
-                            <span>Flask</span>
-                            <span>Groq AI</span>
-                            <span>Google Maps API</span>
-                            <span>Socket.IO</span>
-                        </div>
-                        <div class="project-links">
-                            <a href="https://github.com/Sushanth-Patel/SafeRoute-AI" target="_blank" rel="noopener noreferrer"><i class="fab fa-github"></i> GitHub</a>
-                            <a href="https://saferoute-frontend.onrender.com" target="_blank" rel="noopener noreferrer"><i class="fas fa-external-link-alt"></i> Live</a>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Dopamine Lock -->
-                <div class="project-card fade-in">
-                    <div class="thumb">
-                        <img src="DL.png" alt="Dopamine Lock project screenshot" loading="lazy" />
-                        <div class="fallback-icon"><i class="fas fa-lock"></i></div>
-                    </div>
-                    <div class="info">
-                        <h3>Dopamine Lock</h3>
-                        <div class="subtitle">Break the scroll. Reclaim your focus.</div>
-                        <p>Android app that helps break phone addiction by blocking distracting apps with quizzes, urge-surfing exercises, and journaling — all wrapped in a clean Jetpack Compose UI.</p>
-                        <div class="tech">
-                            <span>Kotlin</span>
-                            <span>MVVM</span>
-                            <span>Android</span>
-                        </div>
-                        <div class="project-links">
-                            <a href="https://github.com/Sushanth-Patel/Dopamine_Lock" target="_blank" rel="noopener noreferrer"><i class="fab fa-github"></i> GitHub</a>
-                            <a href="https://github.com/Sushanth-Patel/Dopamine_Lock/releases" target="_blank" rel="noopener noreferrer" class="app-link"><i class="fas fa-mobile-alt"></i> App</a>
-                        </div>
-                    </div>
-                </div>
-
-            </div>
-        </div>
-    </section>
-
-    <!-- ─── Contact ─── -->
-    <section class="section" id="contact">
-        <div class="container">
-            <div class="section-header fade-in">
-                <h2><span class="underline">Get In Touch</span></h2>
-                <p>Have a project in mind? Reach out and let's make something great.</p>
-            </div>
-
-            <div class="contact-wrapper">
-                <div class="contact-info fade-in">
-                    <h3>Contact Information</h3>
-                    <p>
-                        I'm always open to new opportunities, collaborations, or just a friendly chat.
-                        Feel free to reach out through any of the channels below.
-                    </p>
-
-                    <div class="contact-item">
-                        <i class="fas fa-envelope"></i>
-                        <span><a href="mailto:sushanthpatel32@gmail.com">sushanthpatel32@gmail.com</a></span>
-                    </div>
-                    <div class="contact-item">
-                        <i class="fas fa-map-marker-alt"></i>
-                        <span>Medchal, Hyderabad, India</span>
-                    </div>
-                </div>
-
-                <form class="contact-form fade-in" id="contactForm" action="https://formspree.io/f/mykrqdzv" method="POST">
-                    <input type="hidden" name="_subject" value="New Portfolio Contact Message">
-                    <input type="text" name="_gotcha" style="display:none" />
-
-                    <input type="text" name="name" placeholder="Your Name" required />
-                    <input type="email" name="email" placeholder="Your Email" required />
-                    <input type="text" name="subject" placeholder="Subject" />
-                    <textarea name="message" placeholder="Your Message" required></textarea>
-
-                    <div class="form-status" id="formStatus"></div>
-
-                    <button type="submit" id="submitBtn">
-                        <i class="fas fa-paper-plane"></i> Send Message
-                    </button>
-
-                    <div class="mailto-fallback">
-                        <i class="fas fa-envelope" style="margin-right: 6px; color: var(--accent);"></i>
-                        Or email me directly at <a href="mailto:sushanthpatel32@gmail.com">sushanthpatel32@gmail.com</a>
-                    </div>
-                </form>
-            </div>
-        </div>
-    </section>
+        </section>
     </main>
 
     <!-- ─── JavaScript ─── -->
@@ -2908,7 +2940,7 @@
             document.removeEventListener('keydown', modalKeyHandler);
         }
 
-        certModal.addEventListener('click', function(e) {
+        certModal.addEventListener('click', function (e) {
             if (e.target === this) {
                 closeCertModal();
             }
@@ -2933,7 +2965,7 @@
             }
         }
 
-        modalCertImage.addEventListener('contextmenu', function(e) {
+        modalCertImage.addEventListener('contextmenu', function (e) {
             e.preventDefault();
             showProtectionAlert('Right-click is disabled for certificate protection.');
             return false;
@@ -2980,7 +3012,7 @@
         }
 
         // ─── Global keyboard protection ───
-        document.addEventListener('keydown', function(e) {
+        document.addEventListener('keydown', function (e) {
             if (!certModal.classList.contains('active')) {
                 if ((e.ctrlKey && e.key === 'p') ||
                     (e.ctrlKey && e.key === 's') ||
@@ -3008,7 +3040,7 @@
         const submitBtn = document.getElementById('submitBtn');
 
         if (contactForm) {
-            contactForm.addEventListener('submit', async function(e) {
+            contactForm.addEventListener('submit', async function (e) {
                 e.preventDefault();
 
                 submitBtn.disabled = true;
@@ -3052,4 +3084,5 @@
     </script>
 
 </body>
+
 </html>

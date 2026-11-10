@@ -2,14 +2,56 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Sushanth Patel — AI Builder and Developer.">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <meta name="description" content="Sushanth Patel — AI Developer, Designer, and Builder.">
+    <link rel="preload" as="image" href="Profile P Work.png" fetchpriority="high">
     <link rel="preload" as="image" href="Portfolio Index.png" fetchpriority="high">
-    <title>Sushanth Patel | AI Developer</title>
+    <title>Sushanth Patel · AI Developer & Designer</title>
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet" />
+
+    <script>
+        // Toggle image variant on every visit or refresh
+        (function() {
+            try {
+                var KEY = 'sushanth_portfolio_index_variant';
+                var last = localStorage.getItem(KEY);
+                var current = (last === 'builder') ? 'profile' : 'builder';
+                localStorage.setItem(KEY, current);
+                document.documentElement.setAttribute('data-variant', current);
+            } catch (e) {
+                var fallback = (Math.random() > 0.5) ? 'profile' : 'builder';
+                document.documentElement.setAttribute('data-variant', fallback);
+            }
+        })();
+    </script>
+
     <style>
+        /* ─── Reset & Base Variables (consistent with portfolio.html) ─── */
         * {
             box-sizing: border-box;
             margin: 0;
+            padding: 0;
+        }
+
+        :root {
+            --bg-primary: #f2f6fa;
+            --bg-secondary: #e8edf3;
+            --text-primary: #0f172a;
+            --text-secondary: #475569;
+            --text-muted: #94a3b8;
+            --accent: #16a34a;
+            --accent-hover: #15803d;
+            --accent-light: #dcfce7;
+            --shadow: 0 8px 32px rgba(0, 0, 0, 0.06);
+            --shadow-lg: 0 20px 60px rgba(0, 0, 0, 0.10);
+            --radius: clamp(16px, 2vw, 24px);
+            --glass-bg: rgba(255, 255, 255, 0.45);
+            --glass-border: rgba(255, 255, 255, 0.50);
+            --edge-space: clamp(14px, 2.2vw, 28px);
         }
 
         html,
@@ -17,232 +59,161 @@
             width: 100%;
             height: 100%;
             overflow: hidden;
-            background: #08090b;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+            -webkit-user-select: none;
+            -moz-user-select: none;
+            -ms-user-select: none;
+            user-select: none;
+            touch-action: manipulation;
+            overscroll-behavior: none;
+            background-image:
+                radial-gradient(ellipse at 15% 20%, rgba(22, 163, 74, 0.05) 0%, transparent 55%),
+                radial-gradient(ellipse at 85% 80%, rgba(22, 163, 74, 0.04) 0%, transparent 50%),
+                radial-gradient(ellipse at 50% 50%, rgba(255, 255, 255, 0.4) 0%, transparent 70%);
         }
 
+        /* ─── HOMEPAGE VIEWPORT WRAPPER ─── */
         .homepage {
             position: relative;
-            isolation: isolate;
-            display: grid;
-            --page-top: max(8px, env(safe-area-inset-top));
-            --page-right: max(8px, env(safe-area-inset-right));
-            --page-bottom: max(8px, env(safe-area-inset-bottom));
-            --page-left: max(8px, env(safe-area-inset-left));
-            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 100vw;
             height: 100vh;
             height: 100dvh;
-            min-width: 0;
-            min-height: 0;
-            place-items: center;
-            padding: var(--page-top) var(--page-right) var(--page-bottom) var(--page-left);
+            padding: var(--edge-space);
             overflow: hidden;
-            background:
-                radial-gradient(circle at 50% 45%, rgba(255, 106, 67, 0.09), transparent 42%),
-                #08090b;
         }
 
-        .homepage::before,
-        .homepage::after {
-            position: absolute;
-            pointer-events: none;
-            content: "";
-            background-image: url("Portfolio Index.png");
-            background-position: center;
-            background-repeat: no-repeat;
-            background-size: cover;
-        }
-
-        .homepage::before {
-            inset: -18px;
-            z-index: -2;
-            opacity: 0.22;
-            filter: blur(18px) saturate(1.15);
-        }
-
-        .homepage::after {
-            inset: 10px;
-            z-index: -1;
-            border: 1px solid rgba(255, 255, 255, 0.2);
-            opacity: 0.18;
-            filter: blur(5px) saturate(1.12);
-            box-shadow:
-                0 0 28px rgba(255, 255, 255, 0.08),
-                inset 0 0 24px rgba(255, 255, 255, 0.08);
-        }
-
+        /* ─── ARTWORK FRAME (Locks ratio, no zoom in/out, space to all edges) ─── */
         .artwork-frame {
-            z-index: 0;
             position: relative;
-            width: min(100%, calc((100dvh - var(--page-top) - var(--page-bottom)) * 1.785335));
-            max-width: 100%;
-            max-height: calc(100dvh - var(--page-top) - var(--page-bottom));
-            min-width: 0;
-            min-height: 0;
-            aspect-ratio: 1680 / 941;
-            overflow: hidden;
-            border: 1px solid rgba(255, 255, 255, 0.3);
-            border-radius: clamp(12px, 1.4vw, 20px);
-            background: #111318;
+            aspect-ratio: 1672 / 941;
+            width: min(
+                calc(100vw - (2 * var(--edge-space))),
+                calc((100dvh - (2 * var(--edge-space))) * (1672 / 941))
+            );
+            height: auto;
+            max-width: calc(100vw - (2 * var(--edge-space)));
+            max-height: calc(100dvh - (2 * var(--edge-space)));
+            border-radius: var(--radius);
+            background: var(--glass-bg);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid var(--glass-border);
             box-shadow:
-                0 0 0 1px rgba(255, 255, 255, 0.1),
-                0 16px 42px rgba(0, 0, 0, 0.35);
-            isolation: isolate;
-        }
-
-        .artwork-frame::before,
-        .artwork-frame::after {
-            position: absolute;
-            inset: 0;
-            z-index: 1;
-            pointer-events: none;
-            content: "";
-            border-radius: inherit;
+                0 20px 60px rgba(0, 0, 0, 0.08),
+                0 8px 24px rgba(0, 0, 0, 0.04),
+                inset 0 1px 0 rgba(255, 255, 255, 0.8);
+            overflow: hidden;
+            contain: content;
         }
 
         .artwork-frame::before {
-            border: 1px solid rgba(255, 255, 255, 0.52);
-            background: linear-gradient(
-                135deg,
-                rgba(255, 255, 255, 0.17),
-                rgba(255, 255, 255, 0.03) 28%,
-                rgba(8, 9, 11, 0.12) 72%,
-                rgba(255, 255, 255, 0.14)
-            );
-            mix-blend-mode: screen;
+            content: '';
+            position: absolute;
+            inset: 0;
+            border-radius: var(--radius);
+            padding: 1px;
+            background: linear-gradient(145deg,
+                    rgba(255, 255, 255, 0.8) 0%,
+                    rgba(255, 255, 255, 0.1) 40%,
+                    rgba(255, 255, 255, 0.05) 70%,
+                    rgba(255, 255, 255, 0.3) 100%);
+            -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+            -webkit-mask-composite: xor;
+            mask-composite: exclude;
+            pointer-events: none;
+            z-index: 1;
         }
 
-        .artwork-frame::after {
-            inset: 2px;
-            border: 1px solid rgba(255, 255, 255, 0.14);
-            box-shadow: inset 0 0 18px rgba(255, 255, 255, 0.08);
-        }
-
+        /* ─── ARTWORK IMAGES ─── */
         .homepage-artwork {
             display: block;
             width: 100%;
             height: 100%;
             object-fit: contain;
             object-position: center;
+            border-radius: inherit;
+            user-select: none;
+            -webkit-user-drag: none;
+            pointer-events: none;
+            image-rendering: -webkit-optimize-contrast;
             image-rendering: auto;
-            filter: contrast(1.08) saturate(1.02);
         }
 
+        /* ─── VARIANT TOGGLE ─── */
+        [data-variant="profile"] .artwork-builder {
+            display: none !important;
+        }
+
+        [data-variant="builder"] .artwork-profile {
+            display: none !important;
+        }
+
+        /* ─── INTERACTIVE BUTTON OVERLAY (Single line, no green color, no double line) ─── */
         .homepage-actions {
             position: absolute;
             inset: 0;
             z-index: 2;
-            overflow: visible;
-        }
-
-        .work-link,
-        .status-dot {
-            position: relative;
-            display: block;
-            border-radius: 50%;
-            outline: none;
+            pointer-events: none;
         }
 
         .work-link {
             position: absolute;
-            left: 40.6%;
-            bottom: 2.2%;
-            width: 18.8%;
-            height: 8.5%;
+            cursor: pointer;
+            pointer-events: auto;
+            border: none !important;
+            background: transparent !important;
+            box-shadow: none !important;
+            outline: none;
+            text-decoration: none;
+            -webkit-tap-highlight-color: transparent;
+            transition: opacity 0.2s ease, transform 0.2s ease;
+        }
+
+        .work-link:hover {
+            opacity: 0.92;
+            transform: scale(1.02);
+        }
+
+        .work-link:active {
+            transform: scale(0.99);
+        }
+
+        .work-link:focus-visible {
+            outline: 2px solid rgba(15, 23, 42, 0.5);
+            outline-offset: 3px;
             border-radius: 999px;
         }
 
-        .status-dot {
-            position: absolute;
-            top: 4.25%;
-            width: 1.35%;
-            aspect-ratio: 1;
-            animation: dot-glow 3.6s ease-in-out infinite;
+        /* Variant 1: Profile P Work (bottom right) */
+        [data-variant="profile"] .work-link {
+            left: 71.5%;
+            top: 73.8%;
+            width: 25.2%;
+            height: 14.8%;
+            border-radius: clamp(10px, 1.2vw, 16px);
         }
 
-        .status-dot:nth-child(2) {
-            left: 2.2%;
-            background: #2563eb;
-            color: #2563eb;
-            animation-delay: -1.2s;
+        /* Variant 2: Portfolio Index (bottom center single-line pill) */
+        [data-variant="builder"] .work-link {
+            left: 40.6%;
+            top: 88.5%;
+            width: 18.8%;
+            height: 8.8%;
+            border-radius: 999px;
         }
 
-        .status-dot:nth-child(3) {
-            left: 4.05%;
-            background: #ef4444;
-            color: #ef4444;
-            animation-delay: -2.4s;
-        }
-
-        .status-dot:nth-child(4) {
-            left: 5.9%;
-            background: #f97316;
-            color: #f97316;
-            animation-delay: -3.1s;
-        }
-
-        @keyframes dot-glow {
-            0%,
-            100% {
-                filter: brightness(0.72);
-            }
-
-            33% {
-                filter: brightness(1.45);
-            }
-
-            66% {
-                filter: brightness(1);
-            }
-        }
-
-        .work-link:focus-visible,
-        .status-dot:focus-visible {
-            box-shadow: 0 0 0 2px #fff, 0 0 0 4px #4e86ff;
-        }
-
-        @media (max-width: 700px) {
-            .homepage {
-                height: 100svh;
-                --page-top: max(8px, env(safe-area-inset-top));
-                --page-right: max(8px, env(safe-area-inset-right));
-                --page-bottom: max(8px, env(safe-area-inset-bottom));
-                --page-left: max(8px, env(safe-area-inset-left));
-            }
-
-            .artwork-frame {
-                border-radius: 12px;
-            }
-
-            .work-link {
-                left: 40%;
-                bottom: 2%;
-                width: 20%;
-            }
-        }
-
-        @media (prefers-reduced-motion: reduce) {
-            .status-dot {
-                transition: none;
-                animation: none;
-            }
-        }
-
-        @media (max-height: 520px) and (orientation: landscape) {
-            .homepage {
-                --page-top: 6px;
-                --page-right: max(10px, env(safe-area-inset-right));
-                --page-bottom: 6px;
-                --page-left: max(10px, env(safe-area-inset-left));
-            }
-
-            .artwork-frame {
-                border-radius: 10px;
-            }
-        }
-
-        @media (min-width: 1600px) {
-            .artwork-frame {
-                border-radius: 22px;
+        /* ─── MOBILE REFINEMENTS ─── */
+        @media (max-width: 768px) {
+            :root {
+                --edge-space: 12px;
             }
         }
     </style>
@@ -250,21 +221,54 @@
 <body>
     <main class="homepage">
         <div class="artwork-frame">
+            <!-- Profile P Work variant -->
             <img
-                class="homepage-artwork"
-                src="Portfolio Index.png"
-                alt="Sushanth Patel AI Builder portfolio homepage"
-                width="1680"
+                class="homepage-artwork artwork-profile"
+                src="Profile P Work.png"
+                alt="Sushanth Patel · Creative Designer and Developer"
+                width="1672"
                 height="941"
-                decoding="async"
+                decoding="sync"
                 fetchpriority="high">
+
+            <!-- Updated Portfolio Index variant (AI BUILDER with single-line pill, no green) -->
+            <img
+                class="homepage-artwork artwork-builder"
+                src="Portfolio Index.png"
+                alt="Sushanth Patel · AI Builder"
+                width="1672"
+                height="941"
+                decoding="sync"
+                fetchpriority="high">
+
             <div class="homepage-actions" aria-label="Homepage actions">
                 <a class="work-link" href="portfolio.html" aria-label="View my work"></a>
-                <a class="status-dot" href="portfolio.html" aria-label="Open portfolio"></a>
-                <a class="status-dot" href="portfolio.html" aria-label="Open portfolio"></a>
-                <a class="status-dot" href="portfolio.html" aria-label="Open portfolio"></a>
             </div>
         </div>
     </main>
+
+    <script>
+        // Disable drag on all images
+        document.querySelectorAll('img').forEach(img => {
+            img.setAttribute('draggable', 'false');
+        });
+
+        // Prevent accidental zooming (Ctrl + wheel, key shortcuts, gestures)
+        window.addEventListener('wheel', function(e) {
+            if (e.ctrlKey) {
+                e.preventDefault();
+            }
+        }, { passive: false });
+
+        window.addEventListener('keydown', function(e) {
+            if (e.ctrlKey && (e.key === '+' || e.key === '-' || e.key === '=' || e.key === '0')) {
+                e.preventDefault();
+            }
+        });
+
+        document.addEventListener('gesturestart', function(e) {
+            e.preventDefault();
+        });
+    </script>
 </body>
 </html>
