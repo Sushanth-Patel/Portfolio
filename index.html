@@ -4,8 +4,8 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
     <meta name="description" content="Sushanth Patel — AI Developer, Designer, and Builder.">
-    <link rel="preload" as="image" href="Profile P Work.png" fetchpriority="high">
     <link rel="preload" as="image" href="Portfolio Index.png" fetchpriority="high">
+    <link rel="preload" as="image" href="Portfolio Index Dark.png" fetchpriority="high">
     <title>Sushanth Patel · AI Developer & Designer</title>
 
     <!-- Font Awesome -->
@@ -14,23 +14,23 @@
     <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet" />
 
     <script>
-        // Toggle image variant on every visit or refresh
+        // Toggle image variant on every visit or refresh (alternates between light and dark)
         (function() {
             try {
                 var KEY = 'sushanth_portfolio_index_variant';
                 var last = localStorage.getItem(KEY);
-                var current = (last === 'builder') ? 'profile' : 'builder';
+                var current = (last === 'dark') ? 'light' : 'dark';
                 localStorage.setItem(KEY, current);
                 document.documentElement.setAttribute('data-variant', current);
             } catch (e) {
-                var fallback = (Math.random() > 0.5) ? 'profile' : 'builder';
+                var fallback = (Math.random() > 0.5) ? 'light' : 'dark';
                 document.documentElement.setAttribute('data-variant', fallback);
             }
         })();
     </script>
 
     <style>
-        /* ─── Reset & Base Variables (consistent with portfolio.html) ─── */
+        /* ─── Reset & Base Variables ─── */
         * {
             box-sizing: border-box;
             margin: 0;
@@ -38,30 +38,69 @@
         }
 
         :root {
-            --bg-primary: #f2f6fa;
-            --bg-secondary: #e8edf3;
-            --text-primary: #0f172a;
-            --text-secondary: #475569;
-            --text-muted: #94a3b8;
-            --accent: #16a34a;
-            --accent-hover: #15803d;
-            --accent-light: #dcfce7;
-            --shadow: 0 8px 32px rgba(0, 0, 0, 0.06);
-            --shadow-lg: 0 20px 60px rgba(0, 0, 0, 0.10);
             --radius: clamp(16px, 2vw, 24px);
-            --glass-bg: rgba(255, 255, 255, 0.45);
-            --glass-border: rgba(255, 255, 255, 0.50);
             --edge-space: clamp(14px, 2.2vw, 28px);
         }
 
+        /* ─── VARIANT 1: LIGHT THEME (Portfolio Index.png) ─── */
+        [data-variant="light"] {
+            --bg-page: #f2f6fa;
+            --card-bg: rgba(255, 255, 255, 0.45);
+            --card-border: rgba(255, 255, 255, 0.60);
+            --card-shadow: 0 20px 60px rgba(0, 0, 0, 0.08), 0 8px 24px rgba(0, 0, 0, 0.04);
+        }
+
+        [data-variant="light"] body {
+            background-color: var(--bg-page);
+            background-image:
+                radial-gradient(ellipse at 15% 20%, rgba(22, 163, 74, 0.05) 0%, transparent 55%),
+                radial-gradient(ellipse at 85% 80%, rgba(22, 163, 74, 0.04) 0%, transparent 50%),
+                radial-gradient(ellipse at 50% 50%, rgba(255, 255, 255, 0.4) 0%, transparent 70%);
+        }
+
+        [data-variant="light"] .artwork-frame {
+            background: var(--card-bg);
+            border-color: var(--card-border);
+            box-shadow: var(--card-shadow), inset 0 1px 0 rgba(255, 255, 255, 0.8);
+        }
+
+        [data-variant="light"] .artwork-dark {
+            display: none !important;
+        }
+
+        /* ─── VARIANT 2: DARK THEME (Portfolio Index Dark.png) ─── */
+        [data-variant="dark"] {
+            --bg-page: #080b11;
+            --card-bg: rgba(17, 24, 39, 0.60);
+            --card-border: rgba(255, 255, 255, 0.16);
+            --card-shadow: 0 24px 70px rgba(0, 0, 0, 0.60), 0 8px 30px rgba(0, 0, 0, 0.40);
+        }
+
+        [data-variant="dark"] body {
+            background-color: var(--bg-page);
+            background-image:
+                radial-gradient(circle at 50% 45%, rgba(59, 130, 246, 0.09) 0%, transparent 50%),
+                radial-gradient(circle at 15% 20%, rgba(255, 255, 255, 0.03) 0%, transparent 45%),
+                #080b11;
+        }
+
+        [data-variant="dark"] .artwork-frame {
+            background: var(--card-bg);
+            border-color: var(--card-border);
+            box-shadow: var(--card-shadow), inset 0 1px 0 rgba(255, 255, 255, 0.15);
+        }
+
+        [data-variant="dark"] .artwork-light {
+            display: none !important;
+        }
+
+        /* ─── COMMON PAGE & ARTWORK LAYOUT (Full Screen with Edge Spacing) ─── */
         html,
         body {
             width: 100%;
             height: 100%;
             overflow: hidden;
             font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-            background: var(--bg-primary);
-            color: var(--text-primary);
             line-height: 1.6;
             -webkit-font-smoothing: antialiased;
             -moz-osx-font-smoothing: grayscale;
@@ -71,13 +110,8 @@
             user-select: none;
             touch-action: manipulation;
             overscroll-behavior: none;
-            background-image:
-                radial-gradient(ellipse at 15% 20%, rgba(22, 163, 74, 0.05) 0%, transparent 55%),
-                radial-gradient(ellipse at 85% 80%, rgba(22, 163, 74, 0.04) 0%, transparent 50%),
-                radial-gradient(ellipse at 50% 50%, rgba(255, 255, 255, 0.4) 0%, transparent 70%);
         }
 
-        /* ─── HOMEPAGE VIEWPORT WRAPPER ─── */
         .homepage {
             position: relative;
             display: flex;
@@ -102,14 +136,10 @@
             max-width: calc(100vw - (2 * var(--edge-space)));
             max-height: calc(100dvh - (2 * var(--edge-space)));
             border-radius: var(--radius);
-            background: var(--glass-bg);
             backdrop-filter: blur(12px);
             -webkit-backdrop-filter: blur(12px);
-            border: 1px solid var(--glass-border);
-            box-shadow:
-                0 20px 60px rgba(0, 0, 0, 0.08),
-                0 8px 24px rgba(0, 0, 0, 0.04),
-                inset 0 1px 0 rgba(255, 255, 255, 0.8);
+            border-style: solid;
+            border-width: 1px;
             overflow: hidden;
             contain: content;
         }
@@ -147,15 +177,6 @@
             image-rendering: auto;
         }
 
-        /* ─── VARIANT TOGGLE ─── */
-        [data-variant="profile"] .artwork-builder {
-            display: none !important;
-        }
-
-        [data-variant="builder"] .artwork-profile {
-            display: none !important;
-        }
-
         /* ─── INTERACTIVE BUTTON OVERLAY (Single line, no green color, no double line) ─── */
         .homepage-actions {
             position: absolute;
@@ -166,6 +187,11 @@
 
         .work-link {
             position: absolute;
+            left: 40.6%;
+            top: 88.5%;
+            width: 18.8%;
+            height: 8.8%;
+            border-radius: 999px;
             cursor: pointer;
             pointer-events: auto;
             border: none !important;
@@ -187,26 +213,8 @@
         }
 
         .work-link:focus-visible {
-            outline: 2px solid rgba(15, 23, 42, 0.5);
+            outline: 2px solid rgba(255, 255, 255, 0.6);
             outline-offset: 3px;
-            border-radius: 999px;
-        }
-
-        /* Variant 1: Profile P Work (bottom right) */
-        [data-variant="profile"] .work-link {
-            left: 71.5%;
-            top: 73.8%;
-            width: 25.2%;
-            height: 14.8%;
-            border-radius: clamp(10px, 1.2vw, 16px);
-        }
-
-        /* Variant 2: Portfolio Index (bottom center single-line pill) */
-        [data-variant="builder"] .work-link {
-            left: 40.6%;
-            top: 88.5%;
-            width: 18.8%;
-            height: 8.8%;
             border-radius: 999px;
         }
 
@@ -223,21 +231,21 @@
 <body>
     <main class="homepage">
         <div class="artwork-frame">
-            <!-- Profile P Work variant -->
+            <!-- Light AI Builder variant -->
             <img
-                class="homepage-artwork artwork-profile"
-                src="Profile P Work.png"
-                alt="Sushanth Patel · Creative Designer and Developer"
+                class="homepage-artwork artwork-light"
+                src="Portfolio Index.png"
+                alt="Sushanth Patel · AI Builder"
                 width="1672"
                 height="941"
                 decoding="sync"
                 fetchpriority="high">
 
-            <!-- Updated Portfolio Index variant (AI BUILDER with single-line pill, no green) -->
+            <!-- Dark AI Builder variant -->
             <img
-                class="homepage-artwork artwork-builder"
-                src="Portfolio Index.png"
-                alt="Sushanth Patel · AI Builder"
+                class="homepage-artwork artwork-dark"
+                src="Portfolio Index Dark.png"
+                alt="Sushanth Patel · AI Builder (Dark Edition)"
                 width="1672"
                 height="941"
                 decoding="sync"
