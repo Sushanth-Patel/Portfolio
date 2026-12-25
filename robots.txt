@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://sushanth-patel.netlify.app/sitemap.xml

@@ -2,283 +2,136 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
-    <meta name="description" content="Sushanth Patel — AI Developer, Designer, and Builder.">
-    <link rel="preload" as="image" href="Portfolio Index.png" fetchpriority="high">
-    <link rel="preload" as="image" href="Portfolio Index Dark.png" fetchpriority="high">
-    <title>Sushanth Patel · AI Developer & Designer</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="description" content="Sushanth Patel — Full Stack Developer and Computer Science Builder in Hyderabad, India. Explore AI, full-stack web projects, certifications, and skills.">
+    <meta name="keywords" content="Sushanth Patel, Full Stack Developer, Software Engineer, Computer Science Portfolio, MREM, Hyderabad, SafeRoute AI, Chat App">
+    <meta name="author" content="Sushanth Patel">
+    <meta name="robots" content="index, follow, max-image-preview:large">
+    <link rel="canonical" href="https://sushanth-patel.netlify.app/">
+
+    <!-- Open Graph / Social Sharing -->
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Sushanth Patel Portfolio">
+    <meta property="og:title" content="Sushanth Patel — Full-Stack Developer Portfolio">
+    <meta property="og:description" content="Full-Stack Developer and Computer Science Builder. Explore projects, internships, certifications, and technical skills.">
+    <meta property="og:url" content="https://sushanth-patel.netlify.app/">
+    <meta property="og:image" content="https://sushanth-patel.netlify.app/assets/og-image.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Sushanth Patel — Full-Stack Developer Portfolio">
+    <meta property="og:locale" content="en_IN">
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Sushanth Patel — Full-Stack Developer Portfolio">
+    <meta name="twitter:description" content="Full-Stack Developer and Computer Science Builder. Explore projects, internships, certifications, and technical skills.">
+    <meta name="twitter:image" content="https://sushanth-patel.netlify.app/assets/og-image.jpg">
+
+    <link rel="icon" type="image/png" href="assets/home-button.png">
+    <link rel="apple-touch-icon" href="assets/home-button.png">
+    <link rel="preload" as="image" href="assets/pp.png" fetchpriority="high">
+    <title>Sushanth Patel — Full-Stack Developer Portfolio</title>
+
+    <!-- Structured Data (JSON-LD) -->
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@graph": [
+            {
+                "@type": "WebSite",
+                "name": "Sushanth Patel Portfolio",
+                "url": "https://sushanth-patel.netlify.app/"
+            },
+            {
+                "@type": "Person",
+                "name": "Sushanth Patel",
+                "url": "https://sushanth-patel.netlify.app/",
+                "image": "https://sushanth-patel.netlify.app/assets/og-image.jpg",
+                "jobTitle": "Full Stack Developer",
+                "description": "Computer Science student at Malla Reddy Engineering College and Management Sciences building AI, web, and security applications.",
+                "email": "mailto:sushanthpatel32@gmail.com",
+                "address": {
+                    "@type": "PostalAddress",
+                    "addressLocality": "Medchal, Hyderabad",
+                    "addressCountry": "IN"
+                },
+                "alumniOf": {
+                    "@type": "CollegeOrUniversity",
+                    "name": "Malla Reddy Engineering College and Management Sciences"
+                },
+                "sameAs": [
+                    "https://github.com/Sushanth-Patel"
+                ]
+            }
+        ]
+    }
+    </script>
 
     <!-- Font Awesome -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
     <!-- Google Fonts -->
     <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet" />
 
-    <script>
-        // Toggle image variant on every visit or refresh (alternates between light and dark)
-        (function() {
-            try {
-                var KEY = 'sushanth_portfolio_index_variant';
-                var last = localStorage.getItem(KEY);
-                var current = (last === 'dark') ? 'light' : 'dark';
-                localStorage.setItem(KEY, current);
-                document.documentElement.setAttribute('data-variant', current);
-            } catch (e) {
-                var fallback = (Math.random() > 0.5) ? 'light' : 'dark';
-                document.documentElement.setAttribute('data-variant', fallback);
-            }
-        })();
-    </script>
-
-    <style>
-        /* ─── Reset & Base Variables ─── */
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-        }
-
-        :root {
-            --radius: clamp(16px, 2vw, 24px);
-            --edge-space: clamp(14px, 2.2vw, 28px);
-        }
-
-        /* ─── VARIANT 1: LIGHT THEME (Portfolio Index.png) ─── */
-        [data-variant="light"] {
-            --bg-page: #f2f6fa;
-            --card-bg: rgba(255, 255, 255, 0.45);
-            --card-border: rgba(255, 255, 255, 0.60);
-            --card-shadow: 0 20px 60px rgba(0, 0, 0, 0.08), 0 8px 24px rgba(0, 0, 0, 0.04);
-        }
-
-        [data-variant="light"] body {
-            background-color: var(--bg-page);
-            background-image:
-                radial-gradient(ellipse at 15% 20%, rgba(22, 163, 74, 0.05) 0%, transparent 55%),
-                radial-gradient(ellipse at 85% 80%, rgba(22, 163, 74, 0.04) 0%, transparent 50%),
-                radial-gradient(ellipse at 50% 50%, rgba(255, 255, 255, 0.4) 0%, transparent 70%);
-        }
-
-        [data-variant="light"] .artwork-frame {
-            background: var(--card-bg);
-            border-color: var(--card-border);
-            box-shadow: var(--card-shadow), inset 0 1px 0 rgba(255, 255, 255, 0.8);
-        }
-
-        [data-variant="light"] .artwork-dark {
-            display: none !important;
-        }
-
-        /* ─── VARIANT 2: DARK THEME (Portfolio Index Dark.png) ─── */
-        [data-variant="dark"] {
-            --bg-page: #080b11;
-            --card-bg: rgba(17, 24, 39, 0.60);
-            --card-border: rgba(255, 255, 255, 0.16);
-            --card-shadow: 0 24px 70px rgba(0, 0, 0, 0.60), 0 8px 30px rgba(0, 0, 0, 0.40);
-        }
-
-        [data-variant="dark"] body {
-            background-color: var(--bg-page);
-            background-image:
-                radial-gradient(circle at 50% 45%, rgba(59, 130, 246, 0.09) 0%, transparent 50%),
-                radial-gradient(circle at 15% 20%, rgba(255, 255, 255, 0.03) 0%, transparent 45%),
-                #080b11;
-        }
-
-        [data-variant="dark"] .artwork-frame {
-            background: var(--card-bg);
-            border-color: var(--card-border);
-            box-shadow: var(--card-shadow), inset 0 1px 0 rgba(255, 255, 255, 0.15);
-        }
-
-        [data-variant="dark"] .artwork-light {
-            display: none !important;
-        }
-
-        /* ─── COMMON PAGE & ARTWORK LAYOUT (Full Screen with Edge Spacing) ─── */
-        html,
-        body {
-            width: 100%;
-            height: 100%;
-            overflow: hidden;
-            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-            line-height: 1.6;
-            -webkit-font-smoothing: antialiased;
-            -moz-osx-font-smoothing: grayscale;
-            -webkit-user-select: none;
-            -moz-user-select: none;
-            -ms-user-select: none;
-            user-select: none;
-            touch-action: manipulation;
-            overscroll-behavior: none;
-        }
-
-        .homepage {
-            position: relative;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            width: 100vw;
-            height: 100vh;
-            height: 100dvh;
-            padding: var(--edge-space);
-            overflow: hidden;
-        }
-
-        /* ─── ARTWORK FRAME (Locks ratio, no zoom in/out, space to all edges) ─── */
-        .artwork-frame {
-            position: relative;
-            aspect-ratio: 1672 / 941;
-            width: min(
-                calc(100vw - (2 * var(--edge-space))),
-                calc((100dvh - (2 * var(--edge-space))) * (1672 / 941))
-            );
-            height: auto;
-            max-width: calc(100vw - (2 * var(--edge-space)));
-            max-height: calc(100dvh - (2 * var(--edge-space)));
-            border-radius: var(--radius);
-            backdrop-filter: blur(12px);
-            -webkit-backdrop-filter: blur(12px);
-            border-style: solid;
-            border-width: 1px;
-            overflow: hidden;
-            contain: content;
-        }
-
-        .artwork-frame::before {
-            content: '';
-            position: absolute;
-            inset: 0;
-            border-radius: var(--radius);
-            padding: 1px;
-            background: linear-gradient(145deg,
-                    rgba(255, 255, 255, 0.8) 0%,
-                    rgba(255, 255, 255, 0.1) 40%,
-                    rgba(255, 255, 255, 0.05) 70%,
-                    rgba(255, 255, 255, 0.3) 100%);
-            -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
-            -webkit-mask-composite: xor;
-            mask-composite: exclude;
-            pointer-events: none;
-            z-index: 1;
-        }
-
-        /* ─── ARTWORK IMAGES ─── */
-        .homepage-artwork {
-            display: block;
-            width: 100%;
-            height: 100%;
-            object-fit: contain;
-            object-position: center;
-            border-radius: inherit;
-            user-select: none;
-            -webkit-user-drag: none;
-            pointer-events: none;
-            image-rendering: -webkit-optimize-contrast;
-            image-rendering: auto;
-        }
-
-        /* ─── INTERACTIVE BUTTON OVERLAY (Single line, no green color, no double line) ─── */
-        .homepage-actions {
-            position: absolute;
-            inset: 0;
-            z-index: 2;
-            pointer-events: none;
-        }
-
-        .work-link {
-            position: absolute;
-            left: 40.6%;
-            top: 88.5%;
-            width: 18.8%;
-            height: 8.8%;
-            border-radius: 999px;
-            cursor: pointer;
-            pointer-events: auto;
-            border: none !important;
-            background: transparent !important;
-            box-shadow: none !important;
-            outline: none;
-            text-decoration: none;
-            -webkit-tap-highlight-color: transparent;
-            transition: opacity 0.2s ease, transform 0.2s ease;
-        }
-
-        .work-link:hover {
-            opacity: 0.92;
-            transform: scale(1.02);
-        }
-
-        .work-link:active {
-            transform: scale(0.99);
-        }
-
-        .work-link:focus-visible {
-            outline: 2px solid rgba(255, 255, 255, 0.6);
-            outline-offset: 3px;
-            border-radius: 999px;
-        }
-
-        /* ─── MOBILE REFINEMENTS ─── */
-        @media (max-width: 768px) {
-            :root {
-                --edge-space: 12px;
-            }
-        }
-    </style>
+    <link rel="stylesheet" href="css/index.css">
     <!-- CloudWatch Pulse Privacy-First Live Telemetry (Zero Cookies, Zero PII, OWASP Safe) -->
     <script defer src="https://cloudwatch-pulse-monitor.netlify.app/tracker.js" data-site="sushanth-patel.netlify.app"></script>
 </head>
 <body>
     <main class="homepage">
-        <div class="artwork-frame">
-            <!-- Light AI Builder variant -->
+        <section class="hero-card" aria-label="Introduction">
             <img
-                class="homepage-artwork artwork-light"
-                src="Portfolio Index.png"
-                alt="Sushanth Patel · AI Builder"
-                width="1672"
-                height="941"
+                class="hero-bg-img"
+                src="assets/pp.png"
+                alt="Sushanth Patel — Full Stack Developer"
+                width="1753"
+                height="897"
                 decoding="sync"
                 fetchpriority="high">
 
-            <!-- Dark AI Builder variant -->
-            <img
-                class="homepage-artwork artwork-dark"
-                src="Portfolio Index Dark.png"
-                alt="Sushanth Patel · AI Builder (Dark Edition)"
-                width="1672"
-                height="941"
-                decoding="sync"
-                fetchpriority="high">
+            <div class="hero-content">
+                <h1>Sushanth Patel</h1>
+                <p class="hero-role">Full Stack Developer</p>
+                <p class="hero-bio">
+                    Building scalable web applications, AI-powered tools, and clean user experiences.
+                </p>
 
-            <div class="homepage-actions" aria-label="Homepage actions">
-                <a class="work-link" href="portfolio.html" aria-label="View my work"></a>
+                <nav class="social-links" aria-label="Social and profile links">
+                    <!-- GitHub -->
+                    <a class="social-link" href="https://github.com/Sushanth-Patel" target="_blank" rel="noopener noreferrer" aria-label="GitHub" title="GitHub">
+                        <svg viewBox="0 0 24 24" aria-hidden="true">
+                            <path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844a9.59 9.59 0 0 1 2.504.337c1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.02 10.02 0 0 0 22 12.017C22 6.484 17.522 2 12 2Z"/>
+                        </svg>
+                    </a>
+
+                    <!-- LinkedIn -->
+                    <a class="social-link" href="https://www.linkedin.com/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" title="LinkedIn">
+                        <svg viewBox="0 0 24 24" aria-hidden="true">
+                            <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77Z"/>
+                        </svg>
+                    </a>
+
+                    <!-- Email -->
+                    <a class="social-link" href="mailto:sushanthpatel32@gmail.com" target="_blank" rel="noopener noreferrer" aria-label="Email" title="Email">
+                        <svg viewBox="0 0 24 24" aria-hidden="true">
+                            <path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2Zm0 4-8 5-8-5V6l8 5 8-5v2Z"/>
+                        </svg>
+                    </a>
+
+                    <!-- Portfolio -->
+                    <a class="social-link" href="portfolio.html" target="_blank" rel="noopener noreferrer" aria-label="Portfolio" title="Portfolio">
+                        <svg viewBox="0 0 24 24" aria-hidden="true">
+                            <path d="M20 6h-4V4c0-1.11-.89-2-2-2h-4c-1.11 0-2 .89-2 2v2H4c-1.11 0-1.99.89-1.99 2L2 19c0 1.11.89 2 2 2h16c1.11 0 2-.89 2-2V8c0-1.11-.89-2-2-2Zm-6 0h-4V4h4v2Z"/>
+                        </svg>
+                    </a>
+                </nav>
+
+                <a class="view-portfolio-btn" href="portfolio.html" target="_blank" rel="noopener noreferrer">
+                    <span>View Portfolio</span>
+                </a>
             </div>
-        </div>
+        </section>
     </main>
 
-    <script>
-        // Disable drag on all images
-        document.querySelectorAll('img').forEach(img => {
-            img.setAttribute('draggable', 'false');
-        });
-
-        // Prevent accidental zooming (Ctrl + wheel, key shortcuts, gestures)
-        window.addEventListener('wheel', function(e) {
-            if (e.ctrlKey) {
-                e.preventDefault();
-            }
-        }, { passive: false });
-
-        window.addEventListener('keydown', function(e) {
-            if (e.ctrlKey && (e.key === '+' || e.key === '-' || e.key === '=' || e.key === '0')) {
-                e.preventDefault();
-            }
-        });
-
-        document.addEventListener('gesturestart', function(e) {
-            e.preventDefault();
-        });
-    </script>
+    <script defer src="js/index.js"></script>
 </body>
 </html>

@@ -1,2 +1,10 @@
 # Local Netlify folder
 .netlify
+
+# Unused local backup images (not referenced in site)
+Chat App.png
+SafeRoute-AI.png
+DL.png
+RBAC.png
+Portfolio Index Dark.png
+udemy-logo.png
