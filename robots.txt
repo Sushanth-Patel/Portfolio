@@ -2,3 +2,4 @@ User-agent: *
 Allow: /
 
 Sitemap: https://sushanth-patel.netlify.app/sitemap.xml
+Sitemap: https://sushanth-patel.github.io/Portfolio/sitemap.xml
